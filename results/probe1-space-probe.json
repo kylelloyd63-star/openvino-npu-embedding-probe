@@ -1,0 +1,175 @@
+{
+  "probe": "probe1-space-probe",
+  "date": "2026-11-27",
+  "source_receipt": "VIRA-SPACE-PROBE-RECEIPTS.md (2026-11-27)",
+  "source_raw_file": "vira-probe-results.json (lane raw output)",
+  "note": "Cosine similarities are per-input, vs the FP32 CPU reference embeddings (mean-pool over attention mask in float64, L2-normalized). Gate: >= 0.99 per input.",
+  "token_lengths": [
+    67,
+    61,
+    73,
+    62,
+    73,
+    57
+  ],
+  "arms_vs_ref_per_chunk_cosine": {
+    "cpu_quant_b1": [
+      0.9926,
+      0.9861,
+      0.9878,
+      0.9921,
+      0.9891,
+      0.9888
+    ],
+    "cpu_quant_b6": [
+      0.9909,
+      0.9886,
+      0.9879,
+      0.9907,
+      0.9892,
+      0.9908
+    ],
+    "npu_quant_b1": [
+      0.417,
+      0.3682,
+      0.3535,
+      0.3896,
+      0.3925,
+      0.3379
+    ],
+    "npu_quant_b6": [
+      0.4677,
+      0.4687,
+      0.4438,
+      0.3728,
+      0.3876,
+      0.4064
+    ],
+    "cpu_fp_b1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cpu_fp_b6": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "npu_fp_b1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "npu_fp_b6": [
+      0.2303,
+      0.3836,
+      0.3045,
+      0.3788,
+      0.3698,
+      0.272
+    ]
+  },
+  "fresh_process_batch_only_vs_ref": {
+    "npu_fp_b6only_vs_ref": [
+      0.2303,
+      0.3836,
+      0.3045,
+      0.3788,
+      0.3698,
+      0.272
+    ],
+    "npu_quant_b6only_vs_ref": [
+      0.4677,
+      0.4687,
+      0.4438,
+      0.3728,
+      0.3876,
+      0.4064
+    ],
+    "npu_fp_b1only_vs_ref": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "cross_arm": {
+    "npu_quant_b1_vs_cpu_quant_b1": [
+      0.4201,
+      0.365,
+      0.352,
+      0.3913,
+      0.3704,
+      0.3433
+    ],
+    "npu_fp_b1_vs_cpu_fp_b1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "cpu_quant_b1_vs_cpu_fp_b1": [
+      0.9926,
+      0.9861,
+      0.9878,
+      0.9921,
+      0.9891,
+      0.9888
+    ],
+    "npu_quant_b6_vs_npu_quant_b1_baseline": [
+      0.9003,
+      0.8863,
+      0.9093,
+      0.9683,
+      0.9887,
+      0.8953
+    ]
+  },
+  "hidden_state_localization": {
+    "quant_cpu_vs_npu_b1_real_token_cos_mean_per_chunk": [
+      0.5634,
+      0.4716,
+      0.5482,
+      0.5535,
+      0.5433,
+      0.5156
+    ],
+    "fp_b6_cpu_vs_npu_real_token_cos_mean_per_chunk": [
+      0.5074,
+      0.5289,
+      0.5165,
+      0.5582,
+      0.5059,
+      0.5021
+    ],
+    "quant_b6_cpu_vs_npu_real_token_cos_mean_per_chunk": [
+      0.6043,
+      0.5287,
+      0.5912,
+      0.5491,
+      0.5416,
+      0.5513
+    ],
+    "cpu_quant_vs_fp_real_token_cos_mean_per_chunk": [
+      0.9879,
+      0.9846,
+      0.9874,
+      0.9873,
+      0.9864,
+      0.9864
+    ]
+  }
+}

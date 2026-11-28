@@ -1,0 +1,283 @@
+{
+  "probe": "probe2-compiler-type",
+  "date": "2026-11-27",
+  "source_receipt": "VIRA-COMPILER-PROBE-RECEIPTS.md (2026-11-27)",
+  "source_raw_files": [
+    "vira-compiler-probe-results.json",
+    "vira-compiler-probe-int32-results.json"
+  ],
+  "note": "Cosine similarities are per-input, vs the FP32 CPU reference embeddings (mean-pool over attention mask in float64, L2-normalized). Gate: >= 0.99 per input. compiler_readback is the effective compiler read back from each compiled model, not the requested value.",
+  "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+  "token_lengths": [
+    67,
+    61,
+    73,
+    62,
+    73,
+    57
+  ],
+  "cells": [
+    {
+      "tag": "npu_quant_b6_default",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compiler_requested": "default",
+      "int32_inputs": false,
+      "compile_s": 16.3,
+      "cos_vs_ref": [
+        0.4677,
+        0.4687,
+        0.4438,
+        0.3728,
+        0.3876,
+        0.4064
+      ],
+      "cos_min": 0.3728,
+      "cos_mean": 0.4245,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_quant_b6_driver",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compiler_requested": "driver",
+      "int32_inputs": false,
+      "compile_s": 16.77,
+      "cos_vs_ref": [
+        0.4677,
+        0.4687,
+        0.4438,
+        0.3728,
+        0.3876,
+        0.4064
+      ],
+      "cos_min": 0.3728,
+      "cos_mean": 0.4245,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_quant_b6_plugin",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compiler_requested": "plugin",
+      "int32_inputs": false,
+      "compile_s": 17.24,
+      "cos_vs_ref": [
+        0.475,
+        0.4658,
+        0.4487,
+        0.373,
+        0.397,
+        0.4183
+      ],
+      "cos_min": 0.373,
+      "cos_mean": 0.4296,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.PLUGIN"
+    },
+    {
+      "tag": "npu_fp_b6_default",
+      "model": "model.onnx",
+      "batch": 6,
+      "compiler_requested": "default",
+      "int32_inputs": false,
+      "compile_s": 6.09,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_fp_b6_driver",
+      "model": "model.onnx",
+      "batch": 6,
+      "compiler_requested": "driver",
+      "int32_inputs": false,
+      "compile_s": 6.2,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_fp_b6_plugin",
+      "model": "model.onnx",
+      "batch": 6,
+      "compiler_requested": "plugin",
+      "int32_inputs": false,
+      "compile_s": 6.7,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.PLUGIN"
+    },
+    {
+      "tag": "npu_fp_b1_default",
+      "model": "model.onnx",
+      "batch": 1,
+      "compiler_requested": "default",
+      "int32_inputs": false,
+      "compile_s": 1.94,
+      "cos_vs_ref": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cos_min": 1.0,
+      "cos_mean": 1.0,
+      "verdict": "PASS",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_fp_b1_driver",
+      "model": "model.onnx",
+      "batch": 1,
+      "compiler_requested": "driver",
+      "int32_inputs": false,
+      "compile_s": 1.85,
+      "cos_vs_ref": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cos_min": 1.0,
+      "cos_mean": 1.0,
+      "verdict": "PASS",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_fp_b1_plugin",
+      "model": "model.onnx",
+      "batch": 1,
+      "compiler_requested": "plugin",
+      "int32_inputs": false,
+      "compile_s": 1.52,
+      "cos_vs_ref": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cos_min": 1.0,
+      "cos_mean": 1.0,
+      "verdict": "PASS",
+      "compiler_readback": "CompilerType.PLUGIN"
+    }
+  ],
+  "int32_cells": [
+    {
+      "tag": "npu_quant_b6_driver_i32",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compiler_requested": "driver",
+      "int32_inputs": true,
+      "compile_s": 16.74,
+      "cos_vs_ref": [
+        0.4675,
+        0.4687,
+        0.4438,
+        0.3728,
+        0.3876,
+        0.4064
+      ],
+      "cos_min": 0.3728,
+      "cos_mean": 0.4245,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_quant_b6_plugin_i32",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compiler_requested": "plugin",
+      "int32_inputs": true,
+      "compile_s": 16.01,
+      "cos_vs_ref": [
+        0.475,
+        0.4658,
+        0.4487,
+        0.373,
+        0.397,
+        0.4183
+      ],
+      "cos_min": 0.373,
+      "cos_mean": 0.4296,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.PLUGIN"
+    },
+    {
+      "tag": "npu_fp_b6_driver_i32",
+      "model": "model.onnx",
+      "batch": 6,
+      "compiler_requested": "driver",
+      "int32_inputs": true,
+      "compile_s": 6.44,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.DRIVER"
+    },
+    {
+      "tag": "npu_fp_b6_plugin_i32",
+      "model": "model.onnx",
+      "batch": 6,
+      "compiler_requested": "plugin",
+      "int32_inputs": true,
+      "compile_s": 5.49,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL",
+      "compiler_readback": "CompilerType.PLUGIN"
+    }
+  ]
+}

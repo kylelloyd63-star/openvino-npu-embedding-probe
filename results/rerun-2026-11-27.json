@@ -1,0 +1,260 @@
+{
+  "rerun": "sanitized-fixture-rerun",
+  "date": "2026-11-27",
+  "timestamp_local": "2026-11-27T19:13:06-05:00",
+  "timestamp_utc": "2026-11-28T00:13:06Z",
+  "host": "Vira (Intel Core Ultra 7 270K Plus, Arrow Lake AI Boost NPU, Windows 11 Pro 10.0.26300)",
+  "npu_driver_version": "32.0.100.5540",
+  "npu_driver_date": "2026-08-19",
+  "python": "3.13.17",
+  "python_env": "lane venv (D:\\tidepool-npu\\venv on the measuring host)",
+  "numpy": "2.5.5",
+  "tokenizers": "0.23.3",
+  "model_sha256_verified": {
+    "model.onnx": "759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e",
+    "model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+  },
+  "hash_verification": "PASS - all three files matched the pinned SHA-256 in VERSIONS.md/probe.py before the run (probe.py also re-verifies at startup and did not abort).",
+  "input_set": "synthetic_inputs.json (sanitized fixture, six invented sentences; token lengths 46/62/55/58/54/55). NOTE: the original measurements in this folder used a different 6-input probe set (lengths 67/61/73/62/73/57), so per-input cosines are not expected to be numerically identical to the originals; the comparison is on the pattern and band per cell.",
+  "comparison_vs_original_measurements": [
+    {
+      "cell": "cpu_fp32_b1_ref",
+      "expected": "1.0 x6",
+      "measured_min": 1.0,
+      "result": "MATCH"
+    },
+    {
+      "cell": "cpu_fp32_b6",
+      "expected": "1.0 x6 (control)",
+      "measured_min": 1.0,
+      "result": "MATCH"
+    },
+    {
+      "cell": "cpu_quant_b1",
+      "expected": "min 0.986 (normal quant drift control)",
+      "measured_min": 0.9877,
+      "result": "MATCH"
+    },
+    {
+      "cell": "cpu_quant_b6",
+      "expected": "min 0.989 (normal quant drift control)",
+      "measured_min": 0.9866,
+      "result": "MATCH"
+    },
+    {
+      "cell": "npu_fp32_b1",
+      "expected": "1.0 x6",
+      "measured_min": 1.0,
+      "result": "MATCH"
+    },
+    {
+      "cell": "npu_fp32_b2",
+      "expected": "corrupt band (min 0.1630 on original input set)",
+      "measured_min": 0.3205,
+      "result": "MATCH - corrupt band, FAIL verdict as expected; value differs because the input set differs"
+    },
+    {
+      "cell": "npu_fp32_b6",
+      "expected": "corrupt band (min 0.2303 on original input set)",
+      "measured_min": 0.3475,
+      "result": "MATCH - corrupt band, FAIL verdict as expected; value differs because the input set differs"
+    },
+    {
+      "cell": "npu_quant_b1",
+      "expected": "corrupt (min 0.3193 on original input set, driver 5540)",
+      "measured_min": 0.2385,
+      "result": "MATCH - corrupt band, FAIL verdict as expected; quant-cell value drift across input sets"
+    },
+    {
+      "cell": "npu_quant_b6",
+      "expected": "corrupt (min 0.3730 on original input set, driver 5540)",
+      "measured_min": 0.2446,
+      "result": "MATCH - corrupt band, FAIL verdict as expected; quant-cell value drift across input sets"
+    }
+  ],
+  "outcome": "Defect reproduced on this configuration with the sanitized fixture: NPU FP32 batch-1 is exact (1.0 x6); NPU FP32 batch 2 and 6 and both quantized NPU cells fall far below the 0.99 gate; CPU controls behave normally.",
+  "raw_probe_output": {
+    "probe": "openvino-npu-embedding-probe (sanitized fixture)",
+    "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+    "devices": [
+      "CPU",
+      "GPU.0",
+      "GPU.1",
+      "NPU"
+    ],
+    "token_lengths": [
+      46,
+      62,
+      55,
+      58,
+      54,
+      55
+    ],
+    "compiler": "default",
+    "gate": 0.99,
+    "cells": [
+      {
+        "tag": "cpu_fp32_b1_ref",
+        "model": "model.onnx",
+        "device": "CPU",
+        "batch": 1,
+        "cos_vs_ref": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cos_min": 1.0,
+        "cos_mean": 1.0,
+        "verdict": "REFERENCE"
+      },
+      {
+        "tag": "cpu_fp32_b6",
+        "model": "model.onnx",
+        "device": "CPU",
+        "batch": 6,
+        "compile_s": 0.23,
+        "cos_vs_ref": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cos_min": 1.0,
+        "cos_mean": 1.0,
+        "verdict": "PASS"
+      },
+      {
+        "tag": "cpu_quant_b1",
+        "model": "model_quantized.onnx",
+        "device": "CPU",
+        "batch": 1,
+        "compile_s": 0.71,
+        "cos_vs_ref": [
+          0.9877,
+          0.9914,
+          0.9921,
+          0.9927,
+          0.9891,
+          0.9903
+        ],
+        "cos_min": 0.9877,
+        "cos_mean": 0.9905,
+        "verdict": "FAIL"
+      },
+      {
+        "tag": "cpu_quant_b6",
+        "model": "model_quantized.onnx",
+        "device": "CPU",
+        "batch": 6,
+        "compile_s": 0.71,
+        "cos_vs_ref": [
+          0.9915,
+          0.9884,
+          0.9913,
+          0.9914,
+          0.9866,
+          0.9905
+        ],
+        "cos_min": 0.9866,
+        "cos_mean": 0.9899,
+        "verdict": "FAIL"
+      },
+      {
+        "tag": "npu_fp32_b1",
+        "model": "model.onnx",
+        "device": "NPU",
+        "batch": 1,
+        "compile_s": 1.89,
+        "cos_vs_ref": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "cos_min": 1.0,
+        "cos_mean": 1.0,
+        "verdict": "PASS"
+      },
+      {
+        "tag": "npu_fp32_b2",
+        "model": "model.onnx",
+        "device": "NPU",
+        "batch": 2,
+        "compile_s": 3.1,
+        "cos_vs_ref": [
+          0.387,
+          0.4623,
+          0.3205,
+          0.3719,
+          0.3561,
+          0.3843
+        ],
+        "cos_min": 0.3205,
+        "cos_mean": 0.3804,
+        "verdict": "FAIL"
+      },
+      {
+        "tag": "npu_fp32_b6",
+        "model": "model.onnx",
+        "device": "NPU",
+        "batch": 6,
+        "compile_s": 5.96,
+        "cos_vs_ref": [
+          0.464,
+          0.4801,
+          0.3949,
+          0.3475,
+          0.4022,
+          0.414
+        ],
+        "cos_min": 0.3475,
+        "cos_mean": 0.4171,
+        "verdict": "FAIL"
+      },
+      {
+        "tag": "npu_quant_b1",
+        "model": "model_quantized.onnx",
+        "device": "NPU",
+        "batch": 1,
+        "compile_s": 3.83,
+        "cos_vs_ref": [
+          0.3315,
+          0.3537,
+          0.2485,
+          0.2385,
+          0.3825,
+          0.4489
+        ],
+        "cos_min": 0.2385,
+        "cos_mean": 0.3339,
+        "verdict": "FAIL"
+      },
+      {
+        "tag": "npu_quant_b6",
+        "model": "model_quantized.onnx",
+        "device": "NPU",
+        "batch": 6,
+        "compile_s": 17.61,
+        "cos_vs_ref": [
+          0.4559,
+          0.3802,
+          0.3624,
+          0.2446,
+          0.4493,
+          0.426
+        ],
+        "cos_min": 0.2446,
+        "cos_mean": 0.3864,
+        "verdict": "FAIL"
+      }
+    ]
+  }
+}

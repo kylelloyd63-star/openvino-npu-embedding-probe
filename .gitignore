@@ -1,0 +1,14 @@
+# Model binaries are pinned by hash in VERSIONS.md and fetched separately
+# (see model/README.md) — never committed.
+model/*.onnx
+model/tokenizer.json
+
+# Probe run artifacts
+cache/
+probe-run-results.json
+__pycache__/
+*.npy
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

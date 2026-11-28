@@ -1,0 +1,8 @@
+Copyright © 2026 Dripstatic Studios. All rights reserved.
+
+This repository is published as a reproduction and verification artifact for
+upstream report openvinotoolkit/openvino#40411. The probe script, its
+synthetic inputs, and its measured results may be read, run, and cited for
+the purpose of reproducing or verifying the reported defect. No other
+rights — including redistribution, modification for other purposes, or
+commercial use — are granted.

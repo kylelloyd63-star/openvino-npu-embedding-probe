@@ -1,0 +1,105 @@
+{
+  "probe": "probe4-driver-bisect-32.0.100.5540",
+  "date": "2026-11-27",
+  "source_receipt": "DRIVER-BISECT-RECEIPTS.md (2026-11-27)",
+  "source_raw_file": "vira-driver-bisect-probe-results.json",
+  "note": "Cosine similarities are per-input, vs the FP32 CPU reference embeddings (mean-pool over attention mask in float64, L2-normalized). Gate: >= 0.99 per input. Run after the NPU driver update 32.0.100.4778 -> 32.0.100.5540, all other configuration unchanged.",
+  "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+  "npu_driver_version_property": "1005540",
+  "npu_compiler_version_property": "524291",
+  "token_lengths": [
+    67,
+    61,
+    73,
+    62,
+    73,
+    57
+  ],
+  "cells": [
+    {
+      "tag": "npu_fp_b1",
+      "model": "model.onnx",
+      "batch": 1,
+      "compile_s": 1.43,
+      "cos_vs_ref": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cos_min": 1.0,
+      "cos_mean": 1.0,
+      "verdict": "PASS"
+    },
+    {
+      "tag": "npu_fp_b2",
+      "model": "model.onnx",
+      "batch": 2,
+      "compile_s": 2.69,
+      "cos_vs_ref": [
+        0.2178,
+        0.3653,
+        0.163,
+        0.3084,
+        0.3382,
+        0.2655
+      ],
+      "cos_min": 0.163,
+      "cos_mean": 0.2764,
+      "verdict": "FAIL"
+    },
+    {
+      "tag": "npu_fp_b6",
+      "model": "model.onnx",
+      "batch": 6,
+      "compile_s": 6.04,
+      "cos_vs_ref": [
+        0.2303,
+        0.3836,
+        0.3045,
+        0.3788,
+        0.3698,
+        0.272
+      ],
+      "cos_min": 0.2303,
+      "cos_mean": 0.3232,
+      "verdict": "FAIL"
+    },
+    {
+      "tag": "npu_quant_b1",
+      "model": "model_quantized.onnx",
+      "batch": 1,
+      "compile_s": 3.43,
+      "cos_vs_ref": [
+        0.3839,
+        0.356,
+        0.3879,
+        0.3918,
+        0.3873,
+        0.3193
+      ],
+      "cos_min": 0.3193,
+      "cos_mean": 0.371,
+      "verdict": "FAIL"
+    },
+    {
+      "tag": "npu_quant_b6",
+      "model": "model_quantized.onnx",
+      "batch": 6,
+      "compile_s": 15.82,
+      "cos_vs_ref": [
+        0.475,
+        0.4658,
+        0.4487,
+        0.373,
+        0.397,
+        0.4183
+      ],
+      "cos_min": 0.373,
+      "cos_mean": 0.4296,
+      "verdict": "FAIL"
+    }
+  ]
+}
