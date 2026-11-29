@@ -1,0 +1,476 @@
+{
+ "tag": "mb",
+ "walked": 72,
+ "first_divergent": {
+  "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Transpose_output_0",
+  "producer": "Transpose",
+  "node": "/0/auto_model/layers.0/attn/rotary_emb/Transpose",
+  "cos": 0.9857
+ },
+ "worst5": [
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wo/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_output_scale_mul",
+   "cos": 0.0344
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_scales_mul",
+   "cos": 0.1121
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Mul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/act/Mul",
+   "cos": 0.8446
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Mul_1_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/act/Mul_1",
+   "cos": 0.8446
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Mul_2_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Mul_2",
+   "cos": 0.8763
+  }
+ ],
+ "rows": [
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Cast_output_0",
+   "producer": "Cast",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/Cast",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/MatMul_output_0",
+   "producer": "MatMul",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/MatMul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Transpose_output_0",
+   "producer": "Transpose",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/Transpose",
+   "cos": 0.9857
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Concat_1_output_0",
+   "producer": "Concat",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/Concat_1",
+   "cos": 0.9857
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Cos_output_0",
+   "producer": "Cos",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/Cos",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/rotary_emb/Sin_output_0",
+   "producer": "Sin",
+   "node": "/0/auto_model/layers.0/attn/rotary_emb/Sin",
+   "cos": 0.9857
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wqkv/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/0/auto_model/layers.0/attn/Wqkv/MatMul_output_0_output_quantized_cast",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wqkv/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wqkv/MatMul_quant_scales_mul",
+   "cos": 0.999
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wqkv/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wqkv/MatMul_quant_output_scale_mul",
+   "cos": 0.9987
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Unsqueeze_1_output_0",
+   "producer": "Unsqueeze",
+   "node": "/0/auto_model/layers.0/attn/Unsqueeze_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Unsqueeze_2_output_0",
+   "producer": "Unsqueeze",
+   "node": "/0/auto_model/layers.0/attn/Unsqueeze_2",
+   "cos": 0.9857
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Reshape_output_0",
+   "producer": "Reshape",
+   "node": "/0/auto_model/layers.0/attn/Reshape",
+   "cos": 0.9989
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Transpose_output_0",
+   "producer": "Transpose",
+   "node": "/0/auto_model/layers.0/attn/Transpose",
+   "cos": 0.9941
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Split_output_0",
+   "producer": "Split",
+   "node": "/0/auto_model/layers.0/attn/Split",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Split_output_1",
+   "producer": "Split",
+   "node": "/0/auto_model/layers.0/attn/Split",
+   "cos": 0.9981
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Split_output_2",
+   "producer": "Split",
+   "node": "/0/auto_model/layers.0/attn/Split",
+   "cos": 0.9848
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Squeeze_output_0",
+   "producer": "Squeeze",
+   "node": "/0/auto_model/layers.0/attn/Squeeze",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Squeeze_1_output_0",
+   "producer": "Squeeze",
+   "node": "/0/auto_model/layers.0/attn/Squeeze_1",
+   "cos": 0.9981
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Squeeze_2_output_0",
+   "producer": "Squeeze",
+   "node": "/0/auto_model/layers.0/attn/Squeeze_2",
+   "cos": 0.9848
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul",
+   "cos": 0.9994
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Slice_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/attn/Slice",
+   "cos": 0.9996
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Slice_1_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/attn/Slice_1",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_2_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul_2",
+   "cos": 0.9985
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Slice_2_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/attn/Slice_2",
+   "cos": 0.9982
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Slice_3_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/attn/Slice_3",
+   "cos": 0.998
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Neg_output_0",
+   "producer": "Neg",
+   "node": "/0/auto_model/layers.0/attn/Neg",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Neg_1_output_0",
+   "producer": "Neg",
+   "node": "/0/auto_model/layers.0/attn/Neg_1",
+   "cos": 0.998
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Concat_1_output_0",
+   "producer": "Concat",
+   "node": "/0/auto_model/layers.0/attn/Concat_1",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Concat_2_output_0",
+   "producer": "Concat",
+   "node": "/0/auto_model/layers.0/attn/Concat_2",
+   "cos": 0.9981
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_1_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul_1",
+   "cos": 0.984
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_3_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul_3",
+   "cos": 0.9778
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Add_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/attn/Add",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Add_1_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/attn/Add_1",
+   "cos": 0.9981
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Transpose_1_output_0",
+   "producer": "Transpose",
+   "node": "/0/auto_model/layers.0/attn/Transpose_1",
+   "cos": 0.999
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_4_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul_4",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Mul_5_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Mul_5",
+   "cos": 0.999
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/MatMul_output_0",
+   "producer": "MatMul",
+   "node": "/0/auto_model/layers.0/attn/MatMul",
+   "cos": 0.9993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Add_2_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/attn/Add_2",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Softmax_output_0",
+   "producer": "Softmax",
+   "node": "/0/auto_model/layers.0/attn/Softmax",
+   "cos": 0.9992
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/MatMul_1_output_0",
+   "producer": "MatMul",
+   "node": "/0/auto_model/layers.0/attn/MatMul_1",
+   "cos": 0.9873
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Transpose_2_output_0",
+   "producer": "Transpose",
+   "node": "/0/auto_model/layers.0/attn/Transpose_2",
+   "cos": 0.9959
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Reshape_1_output_0",
+   "producer": "Reshape",
+   "node": "/0/auto_model/layers.0/attn/Reshape_1",
+   "cos": 0.993
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Reshape_1_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/0/auto_model/layers.0/attn/Reshape_1_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wo/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/0/auto_model/layers.0/attn/Wo/MatMul_output_0_output_quantized_cast",
+   "cos": 0.9957
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_scales_mul",
+   "cos": 0.1121
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/attn/Wo/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/attn/Wo/MatMul_quant_output_scale_mul",
+   "cos": 0.0344
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/Add_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/Add",
+   "cos": 0.9755
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/ReduceMean_output_0",
+   "producer": "ReduceMean",
+   "node": "/0/auto_model/layers.0/mlp_norm/ReduceMean",
+   "cos": 0.8857
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Sub_output_0",
+   "producer": "Sub",
+   "node": "/0/auto_model/layers.0/mlp_norm/Sub",
+   "cos": 0.9755
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Pow_output_0",
+   "producer": "Pow",
+   "node": "/0/auto_model/layers.0/mlp_norm/Pow",
+   "cos": 0.9796
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/ReduceMean_1_output_0",
+   "producer": "ReduceMean",
+   "node": "/0/auto_model/layers.0/mlp_norm/ReduceMean_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Add_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/mlp_norm/Add",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Sqrt_output_0",
+   "producer": "Sqrt",
+   "node": "/0/auto_model/layers.0/mlp_norm/Sqrt",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Div_output_0",
+   "producer": "Div",
+   "node": "/0/auto_model/layers.0/mlp_norm/Div",
+   "cos": 0.9755
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Mul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp_norm/Mul",
+   "cos": 0.9699
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp_norm/Mul_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/0/auto_model/layers.0/mlp_norm/Mul_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wi/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/0/auto_model/layers.0/mlp/Wi/MatMul_output_0_output_quantized_cast",
+   "cos": 0.9044
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wi/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Wi/MatMul_quant_scales_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wi/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Wi/MatMul_quant_output_scale_mul",
+   "cos": 0.9194
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Slice_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/mlp/Slice",
+   "cos": 0.9021
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Slice_1_output_0",
+   "producer": "Slice",
+   "node": "/0/auto_model/layers.0/mlp/Slice_1",
+   "cos": 0.9375
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Div_output_0",
+   "producer": "Div",
+   "node": "/0/auto_model/layers.0/mlp/act/Div",
+   "cos": 0.9021
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Erf_output_0",
+   "producer": "Erf",
+   "node": "/0/auto_model/layers.0/mlp/act/Erf",
+   "cos": 0.8956
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Add_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/mlp/act/Add",
+   "cos": 0.9853
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Mul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/act/Mul",
+   "cos": 0.8446
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/act/Mul_1_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/act/Mul_1",
+   "cos": 0.8446
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Mul_2_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Mul_2",
+   "cos": 0.8763
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Mul_2_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/0/auto_model/layers.0/mlp/Mul_2_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wo/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/0/auto_model/layers.0/mlp/Wo/MatMul_output_0_output_quantized_cast",
+   "cos": 0.8959
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wo/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Wo/MatMul_quant_scales_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/mlp/Wo/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/0/auto_model/layers.0/mlp/Wo/MatMul_quant_output_scale_mul",
+   "cos": 0.9832
+  },
+  {
+   "tensor": "/0/auto_model/layers.0/Add_1_output_0",
+   "producer": "Add",
+   "node": "/0/auto_model/layers.0/Add_1",
+   "cos": 0.9851
+  }
+ ]
+}

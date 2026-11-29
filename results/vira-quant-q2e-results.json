@@ -1,0 +1,36 @@
+{
+ "probe": "quant-hunt-q2e-weightsonly",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "cpu_variant_vs_fp32_drift": [
+  0.9625,
+  0.9603,
+  0.9486,
+  0.9641,
+  0.9658,
+  0.9587
+ ],
+ "surgery_weightsonly_npu_b1": {
+  "cos": [
+   0.9997,
+   0.9996,
+   0.9998,
+   0.9998,
+   0.9997,
+   0.9997
+  ],
+  "cos_min": 0.9996,
+  "verdict": "EXACT"
+ },
+ "surgery_weightsonly_npu_b6": {
+  "cos": [
+   0.2363,
+   0.3463,
+   0.3453,
+   0.4289,
+   0.3414,
+   0.2752
+  ],
+  "cos_min": 0.2363,
+  "verdict": "FAIL"
+ }
+}

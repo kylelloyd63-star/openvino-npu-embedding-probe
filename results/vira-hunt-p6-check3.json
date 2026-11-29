@@ -1,0 +1,22 @@
+{
+ "check_run": "3",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "serial_cos_vs_cpu": [
+  0.999997,
+  0.999997,
+  0.999997,
+  0.999997,
+  0.999998,
+  0.999997
+ ],
+ "concurrent_cos_vs_cpu": [
+  0.999997,
+  0.999997,
+  0.999997,
+  0.999997,
+  0.999998,
+  0.999997
+ ],
+ "concurrent_min_cos": 0.999997,
+ "concurrent_bit_identical_to_serial": true
+}

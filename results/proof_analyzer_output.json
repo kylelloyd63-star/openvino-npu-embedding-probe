@@ -1,0 +1,149 @@
+{
+ "rep1_from_hidden_seq_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep1_from_hidden_conc_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep1_pooling_agreement_cpu": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "rep1_pooling_agreement_seq": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "rep1_seq_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep1_conc_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep2_seq_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep2_conc_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep3_seq_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "rep3_conc_cos": [
+  0.9997,
+  0.9996,
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "ort_vs_ov_cpu_wo": [
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999
+ ],
+ "npu_vs_ort_cpu_wo": [
+  0.9998,
+  0.9997,
+  0.9997,
+  0.9998,
+  0.9997,
+  0.9997
+ ],
+ "ort_vs_ov_cpu_stock_quant": [
+  0.9967,
+  0.998,
+  0.9971,
+  0.9976,
+  0.9976,
+  0.9979
+ ],
+ "gen_e5_cos": [
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999,
+  0.9999
+ ],
+ "gen_modernbert_cos": [
+  0.9998,
+  0.9998,
+  0.9997,
+  0.9998,
+  0.9998,
+  0.9998
+ ],
+ "gen_held60_cos_min": 0.9996,
+ "held_hidden_shape": [
+  60,
+  256,
+  384
+ ]
+}
+--- MINIMA ---
+{
+ "rep1_from_hidden_seq_cos": 0.9996,
+ "rep1_from_hidden_conc_cos": 0.9996,
+ "rep1_pooling_agreement_cpu": 1.0,
+ "rep1_pooling_agreement_seq": 1.0,
+ "rep1_seq_cos": 0.9996,
+ "rep1_conc_cos": 0.9996,
+ "rep2_seq_cos": 0.9996,
+ "rep2_conc_cos": 0.9996,
+ "rep3_seq_cos": 0.9996,
+ "rep3_conc_cos": 0.9996,
+ "ort_vs_ov_cpu_wo": 0.9999,
+ "npu_vs_ort_cpu_wo": 0.9997,
+ "ort_vs_ov_cpu_stock_quant": 0.9967,
+ "gen_e5_cos": 0.9999,
+ "gen_modernbert_cos": 0.9997,
+ "gen_held60_cos_min": 0.9996,
+ "held_hidden_shape": 60
+}
+ALL RECOMPUTED MINIMA >= 0.99: True

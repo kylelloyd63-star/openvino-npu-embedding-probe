@@ -1,0 +1,30 @@
+{
+ "probe": "quant-proof-q2e-rep3",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "NPU.NPU_DRIVER_VERSION": "1005540",
+ "NPU.NPU_COMPILER_VERSION": "524291",
+ "seq_b1": {
+  "cos": [
+   0.9997,
+   0.9996,
+   0.9998,
+   0.9998,
+   0.9997,
+   0.9997
+  ],
+  "cos_min": 0.9996,
+  "verdict": "EXACT"
+ },
+ "conc_b1": {
+  "cos": [
+   0.9997,
+   0.9996,
+   0.9998,
+   0.9998,
+   0.9997,
+   0.9997
+  ],
+  "cos_min": 0.9996,
+  "verdict": "EXACT"
+ }
+}

@@ -1,0 +1,488 @@
+{
+ "tag": "e5",
+ "walked": 74,
+ "first_divergent": {
+  "tensor": "/encoder/layer.0/attention/output/LayerNorm/Constant_1_output_0",
+  "producer": "Constant",
+  "node": "/encoder/layer.0/attention/output/LayerNorm/Constant_1",
+  "cos": 0.0
+ },
+ "worst5": [
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/output/dense/Add",
+   "cos": -0.1341
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Constant_1_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Constant_1",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Constant_1_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/output/LayerNorm/Constant_1",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_output_scale_mul",
+   "cos": 0.0
+  }
+ ],
+ "rows": [
+  {
+   "tensor": "/encoder/layer.0/attention/self/Constant_12_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/attention/self/Constant_12",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Constant_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Constant",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Constant_1_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Constant_1",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant_1_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant_2_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Constant_2",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Constant_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/output/LayerNorm/Constant",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Constant_1_output_0",
+   "producer": "Constant",
+   "node": "/encoder/layer.0/output/LayerNorm/Constant_1",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_quant_scales_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_quant_scales_mul",
+   "cos": 0.9995
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_quant_scales_mul",
+   "cos": 0.1228
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_output_0_output_quantized_cast",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_output_0_output_quantized_cast",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_output_0_output_quantized_cast",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_quant_output_scale_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_quant_output_scale_mul",
+   "cos": 0.9991
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_quant_output_scale_mul",
+   "cos": 0.0752
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/self/query/Add",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/self/key/Add",
+   "cos": 0.9992
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/self/value/Add",
+   "cos": 0.1749
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_2_output_0",
+   "producer": "Reshape",
+   "node": "/encoder/layer.0/attention/self/Reshape_2",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_output_0",
+   "producer": "Reshape",
+   "node": "/encoder/layer.0/attention/self/Reshape",
+   "cos": 0.9992
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_1_output_0",
+   "producer": "Reshape",
+   "node": "/encoder/layer.0/attention/self/Reshape_1",
+   "cos": 0.3656
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_1_output_0",
+   "producer": "Transpose",
+   "node": "/encoder/layer.0/attention/self/Transpose_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_2_output_0",
+   "producer": "Transpose",
+   "node": "/encoder/layer.0/attention/self/Transpose_2",
+   "cos": 0.9992
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_output_0",
+   "producer": "Transpose",
+   "node": "/encoder/layer.0/attention/self/Transpose",
+   "cos": 0.1423
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/MatMul_output_0",
+   "producer": "MatMul",
+   "node": "/encoder/layer.0/attention/self/MatMul",
+   "cos": 0.999
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Div_output_0",
+   "producer": "Div",
+   "node": "/encoder/layer.0/attention/self/Div",
+   "cos": 0.999
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/self/Add",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Softmax_output_0",
+   "producer": "Softmax",
+   "node": "/encoder/layer.0/attention/self/Softmax",
+   "cos": 0.9997
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/MatMul_1_output_0",
+   "producer": "MatMul",
+   "node": "/encoder/layer.0/attention/self/MatMul_1",
+   "cos": 0.2602
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_3_output_0",
+   "producer": "Transpose",
+   "node": "/encoder/layer.0/attention/self/Transpose_3",
+   "cos": 0.4168
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_3_output_0",
+   "producer": "Reshape",
+   "node": "/encoder/layer.0/attention/self/Reshape_3",
+   "cos": 0.3583
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_3_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/encoder/layer.0/attention/self/Reshape_3_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_output_0_output_quantized_cast",
+   "cos": 0.6279
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_output_scale_mul",
+   "cos": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/output/dense/Add",
+   "cos": -0.1341
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/output/Add",
+   "cos": 0.9162
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_output_0",
+   "producer": "ReduceMean",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean",
+   "cos": 0.791
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Sub_output_0",
+   "producer": "Sub",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Sub",
+   "cos": 0.9162
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Pow_output_0",
+   "producer": "Pow",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Pow",
+   "cos": 0.9267
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_1_output_0",
+   "producer": "ReduceMean",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Add",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Sqrt_output_0",
+   "producer": "Sqrt",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Sqrt",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Div_output_0",
+   "producer": "Div",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Div",
+   "cos": 0.9162
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Mul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Mul",
+   "cos": 0.9377
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Add_1_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Add_1",
+   "cos": 0.9472
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Add_1_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Add_1_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_quant_scales_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_output_0_output_quantized_cast",
+   "cos": 0.9428
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_quant_output_scale_mul",
+   "cos": 0.9478
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/intermediate/dense/Add",
+   "cos": 0.9561
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Div_output_0",
+   "producer": "Div",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Div",
+   "cos": 0.9561
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Erf_output_0",
+   "producer": "Erf",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Erf",
+   "cos": 0.9681
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Add",
+   "cos": 0.899
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul",
+   "cos": 0.8278
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1",
+   "cos": 0.8278
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1_output_0_QuantizeLinear",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_quant_scales_mul:0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/output/dense/MatMul_quant_scales_mul",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_output_0_output_quantized_cast_output",
+   "producer": "Cast",
+   "node": "/encoder/layer.0/output/dense/MatMul_output_0_output_quantized_cast",
+   "cos": 0.7499
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/output/dense/MatMul_quant_output_scale_mul",
+   "cos": 0.7638
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/output/dense/Add",
+   "cos": 0.7435
+  },
+  {
+   "tensor": "/encoder/layer.0/output/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/output/Add",
+   "cos": 0.9421
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/ReduceMean_output_0",
+   "producer": "ReduceMean",
+   "node": "/encoder/layer.0/output/LayerNorm/ReduceMean",
+   "cos": 0.8507
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Sub_output_0",
+   "producer": "Sub",
+   "node": "/encoder/layer.0/output/LayerNorm/Sub",
+   "cos": 0.9421
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Pow_output_0",
+   "producer": "Pow",
+   "node": "/encoder/layer.0/output/LayerNorm/Pow",
+   "cos": 0.9554
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/ReduceMean_1_output_0",
+   "producer": "ReduceMean",
+   "node": "/encoder/layer.0/output/LayerNorm/ReduceMean_1",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Add_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/output/LayerNorm/Add",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Sqrt_output_0",
+   "producer": "Sqrt",
+   "node": "/encoder/layer.0/output/LayerNorm/Sqrt",
+   "cos": 1.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Div_output_0",
+   "producer": "Div",
+   "node": "/encoder/layer.0/output/LayerNorm/Div",
+   "cos": 0.9421
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Mul_output_0",
+   "producer": "Mul",
+   "node": "/encoder/layer.0/output/LayerNorm/Mul",
+   "cos": 0.9378
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Add_1_output_0",
+   "producer": "Add",
+   "node": "/encoder/layer.0/output/LayerNorm/Add_1",
+   "cos": 0.9352
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Add_1_output_0_scale",
+   "producer": "DynamicQuantizeLinear",
+   "node": "/encoder/layer.0/output/LayerNorm/Add_1_output_0_QuantizeLinear",
+   "cos": 1.0
+  }
+ ]
+}

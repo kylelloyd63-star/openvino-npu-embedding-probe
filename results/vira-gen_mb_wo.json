@@ -1,0 +1,13 @@
+{
+ "src": "D:\\npu-probe6\\model\\model.onnx",
+ "dst": "D:\\npu-quant-hunt\\model\\variants\\modernbert_weightsonly_stripped.onnx",
+ "bytes": 265617414,
+ "sha256": "edffeb9ce5ccde76e19dba59b2c3c63d7d006aa76b85a7aab7b0775d9c9d5bdd",
+ "matmuls_quantized": 88,
+ "dead_dropped": 88,
+ "matmul_audit": {
+  "int8": 88,
+  "fp32": 0,
+  "other": 46
+ }
+}

@@ -105,6 +105,70 @@ receipt: `results/rerun-2026-11-27.json`. The numbers in `results/` from
 the original measurements remain the primary evidence; the rerun confirms
 the sanitized fixture reproduces them.
 
+## Round 2 (2026-11-27): root causes, workarounds, bisect
+
+- **FP32 regime — root cause isolated:** the defect lives in the
+  compiler's native batching path. Concurrent batch-1 async requests
+  are exact (0.999997) at throughput parity; the odd(b) variant law
+  (distinct outputs = the odd part of the batch size) fingerprints
+  the batched lowering.
+- **Quantized regime — culprit + workaround:** the first catastrophic
+  divergence is at a quantized MatMul, its combined quant-scales path
+  implicated across three models and two quantization dialects. A
+  weights-only INT8 graph (activations never quantized) at batch 1 is
+  exact (0.9996) — proven five ways: fresh-process repetition,
+  independent recomputation from saved tensors, an ONNX Runtime
+  cross-check, cross-model + 60-chunk generalization, and an
+  adversarial audit. Full write-up: docs/PROGRAM-FINAL-REPORT.md.
+- **Version bisect:** OpenVINO 2025.4.0 corrupts identically — both
+  regimes predate 2026.4; there is no regression window.
+
+### Round-2 model sources
+
+Stock graphs are public Hugging Face exports; verify by SHA-256 after
+download. (Layout follows the pattern documented in the probe receipts:
+graphs under `onnx/`, `tokenizer.json` + `config.json` at the repo root.)
+
+**all-MiniLM-L6-v2 (canonical probe model)** — repo:
+https://huggingface.co/Xenova/all-MiniLM-L6-v2
+
+| File | SHA-256 |
+|---|---|
+| `onnx/model.onnx` (FP32) | `759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e` |
+| `onnx/model_quantized.onnx` | `AFDB6F1A0E45B715D0BB9B11772F032C399BABD23BFC31FED1C170AFC848BDB1` |
+| `tokenizer.json` | `DA0E79933B9ED51798A3AE27893D3C5FA4A201126CEF75586296DF9B4D2C62A0` |
+
+**e5-small** — https://huggingface.co/Xenova/e5-small/resolve/main/onnx/model.onnx
+(+ `model_quantized.onnx` alongside it; `tokenizer.json`, `config.json` at
+the repo root)
+
+| File | SHA-256 |
+|---|---|
+| `model.onnx` (FP32) | `9AAE515EB1353C5C39F1E724D2E06E7AFB7CD4C7CECE01FFDD19F15771556F16` |
+| `model_quantized.onnx` | `B1C0548B4E4237AA5971D9F50FB0BBEBF3C90FE0A39DD17E25A54F08423F2204` |
+| `tokenizer.json` | `D241A60D5E8F04CC1B2B3E9EF7A4921B27BF526D9F6050AB90F9267A1F9E5C66` |
+
+**modernbert-embed-base** — https://huggingface.co/nomic-ai/modernbert-embed-base/resolve/main/onnx/model.onnx
+(+ `model_quantized.onnx` alongside it; `tokenizer.json`, `config.json` at
+the repo root)
+
+| File | SHA-256 |
+|---|---|
+| `model.onnx` (FP32) | `3B9DBE455B29FA24F50E7AA7C3AE923B0AD08EA87530CF2FE8E28EBC57A6DDC7` |
+| `model_quantized.onnx` | `11B1BD3398254D66A4539883965EA81EAFE76E14A66D734421F63CB9211F890A` |
+| `tokenizer.json` | `6C8AAA9A542084F2457EAB775D4EEB51F92A70C0FD9DE28D5EDB0DDEC3C08D30` |
+
+**Derived graph (ours):** the stripped weights-only MiniLM graph is built
+locally by probes/quant_surgery2_vira.py from the stock quantized graph
+above; the proven instance's SHA-256 is
+`224ea05410076bf08fec166bd4f8a57f7e50cb4e9c1e1cffbf12721f8c17dec9`
+(docs/QUANT-PROOF-CONSOLIDATED.md).
+
+**Fixture:** the canonical 6-chunk `chunks.json` (SHA-256
+`fd1e7ca35dde61123fe1d2dc0f80104ba1f60492c8e2d590501bc604476f53d9`) is the
+project's own text fixture, not a public download; the 60 generalization
+chunks are backlog ids 99–158 of the same local corpus.
+
 ## Scope of the claim
 
 The defect is established for the pinned configuration above and for this

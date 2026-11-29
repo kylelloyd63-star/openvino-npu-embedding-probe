@@ -1,0 +1,151 @@
+{
+ "probe": "quant-hunt-variants-q6",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "variants": {
+  "nncf": {
+   "path": "D:\\npu-quant-hunt\\model\\variants\\nncf_minilm.onnx",
+   "cells": {
+    "nncf_npu_b1": {
+     "cos": [
+      0.1135,
+      0.1645,
+      0.1597,
+      0.1075,
+      0.1684,
+      0.1399
+     ],
+     "cos_min": 0.1075,
+     "compile_s": 1.51,
+     "verdict": "FAIL"
+    },
+    "nncf_npu_b6": {
+     "cos": [
+      0.1253,
+      0.173,
+      0.1556,
+      0.1048,
+      0.1628,
+      0.1436
+     ],
+     "cos_min": 0.1048,
+     "compile_s": 5.7,
+     "verdict": "FAIL"
+    }
+   }
+  },
+  "ort_dyn_weights": {
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_dyn_weights.onnx",
+   "cells": {
+    "ort_dyn_weights_npu_b1": {
+     "cos": [
+      0.9652,
+      0.9328,
+      0.935,
+      0.9529,
+      0.9342,
+      0.9455
+     ],
+     "cos_min": 0.9328,
+     "compile_s": 3.16,
+     "verdict": "FAIL"
+    },
+    "ort_dyn_weights_npu_b6": {
+     "cos": [
+      0.4723,
+      0.4414,
+      0.4488,
+      0.4507,
+      0.3938,
+      0.4356
+     ],
+     "cos_min": 0.3938,
+     "compile_s": 14.75,
+     "verdict": "FAIL"
+    }
+   }
+  },
+  "ort_static_qdq_perchannel": {
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qdq_perchannel.onnx",
+   "cpu_ref_error": "RuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nCheck 'false' failed at src\\frontends\\common_translators\\src\\unconverted_ops_report.cpp:152:\nFrontEnd API failed with OpConversionFailure:\nModel wasn't fully converted. Failed operations detailed log:\n-- DequantizeLinear-11 with a message:\nWhile validating ONNX node '<Node(DequantizeLinear): onnx::MatMul_787_DequantizeLinear_Output>': Check 'validated_input_rank.same_scheme({0}) || (validated_input_rank.same_scheme({1}) && validated_input_shape[0].get_length() == 1)' failed at src\\frontends\\onnx\\frontend\\src\\utils\\common.cpp:145:\nFrontEnd API failed with GeneralFailure:\nDequantization scale needs to be a scalar or 1D, single-element tensor.\n\nSummary:\n-- Conversion is failed for: DequantizeLinear-11\n\n",
+   "traceback": "Traceback (most recent call last):\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 106, in main\n    comp, names, _ = compile_m(core, path, \"CPU\", 6, f\"{tag}_cpu\")\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 74, in compile_m\n    model = core.read_model(path)\n  File \"D:\\npu-fixture\\venv\\Lib\\site-packages\\openvino\\_ov_api.py\", line 601, in read_model\n    return Model(super().read_model(model, config=config))\n                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nCheck 'false' failed at src\\frontends\\common_translators\\src\\unconverted_ops_report.cpp:152:\nFrontEnd API failed with OpConversionFailure:\nModel wasn't fully converted. Failed operations detailed log:\n-- DequantizeLinear-11 with a message:\nWhile validating ONNX node '<Node(DequantizeLinear): onnx::MatMul_787_DequantizeLinear_Output>': Check 'validated_input_rank.same_scheme({0}) || (validated_input_rank.same_scheme({1}) && validated_input_shape[0].get_length() == 1)' failed at src\\frontends\\onnx\\frontend\\src\\utils\\common.cpp:145:\nFrontEnd API failed with GeneralFailure:\nDequantization scale needs to be a scalar or 1D, single-element tensor.\n\nSummary:\n-- Conversion is failed for: DequantizeLinear-11\n\n\n"
+  },
+  "ort_static_qdq_pertensor": {
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qdq_pertensor.onnx",
+   "cells": {
+    "ort_static_qdq_pertensor_npu_b1": {
+     "cos": [
+      0.1781,
+      0.4344,
+      0.3983,
+      0.4181,
+      0.3777,
+      0.3332
+     ],
+     "cos_min": 0.1781,
+     "compile_s": 2.67,
+     "verdict": "FAIL"
+    },
+    "ort_static_qdq_pertensor_npu_b6": {
+     "cos": [
+      0.0851,
+      0.1954,
+      0.2355,
+      0.2431,
+      0.2454,
+      0.1452
+     ],
+     "cos_min": 0.0851,
+     "compile_s": 7.58,
+     "verdict": "FAIL"
+    }
+   }
+  },
+  "ort_static_qoperator": {
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qoperator.onnx",
+   "cpu_ref_error": "RuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nCheck 'false' failed at src\\frontends\\common_translators\\src\\unconverted_ops_report.cpp:152:\nFrontEnd API failed with OpConversionFailure:\nModel wasn't fully converted. Failed operations detailed log:\n-- QLinearMatMul-11 with a message:\nWhile validating ONNX node '<Node(QLinearMatMul): /encoder/layer.0/attention/self/query/MatMul_output_0_quantized>': Check '(shape_size(node_shape) == 1)' failed at src\\frontends\\onnx\\frontend\\src\\utils\\reshape.cpp:92:\nFrontEnd API failed with GeneralFailure:\nScalar value can't be derived from a node with [384]\n\n-- com.microsoft.QLinearAdd with a message:\nCheck '((A.get_element_type() == element::i8 || A.get_element_type() == element::u8) && (B.get_element_type() == element::i8 || B.get_element_type() == element::u8) && (A_zero_point.get_element_type() == element::i8 || A_zero_point.get_element_type() == element::u8) && (B_zero_point.get_element_type() == element::i8 || B_zero_point.get_element_type() == element::u8))' failed at src\\frontends\\onnx\\frontend\\src\\op\\com.microsoft\\qlinear_ops.cpp:59:\nWhile validating ONNX node '<Node(QLinearAdd): /encoder/layer.0/attention/self/query/Add_output_0_quantized>':\nAll inputs (A, B, A_zero_point, B_zero_point) must be either int8 or uint8. Got A: i8, B: dynamic, A_zero_point: i8, B_zero_point: i8\n\n-- com.microsoft.QLinearMul with a message:\nCheck '((A.get_element_type() == element::i8 || A.get_element_type() == element::u8) && (B.get_element_type() == element::i8 || B.get_element_type() == element::u8) && (A_zero_point.get_element_type() == element::i8 || A_zero_point.get_element_type() == element::u8) && (B_zero_point.get_element_type() == element::i8 || B_zero_point.get_element_type() == element::u8))' failed at src\\frontends\\onnx\\frontend\\src\\op\\com.microsoft\\qlinear_ops.cpp:59:\nWhile validating ONNX node '<Node(QLinearMul): /encoder/layer.0/intermediate/intermediate_act_fn/Mul_output_0_quantized>':\nAll inputs (A, B, A_zero_point, B_zero_point) must be either int8 or uint8. Got A: dynamic, B: i8, A_zero_point: i8, B_zero_point: i8\n\nSummary:\n-- Conversion is failed for: QLinearMatMul-11, com.microsoft.QLinearAdd, com.microsoft.QLinearMul\n\n",
+   "traceback": "Traceback (most recent call last):\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 106, in main\n    comp, names, _ = compile_m(core, path, \"CPU\", 6, f\"{tag}_cpu\")\n                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 74, in compile_m\n    model = core.read_model(path)\n  File \"D:\\npu-fixture\\venv\\Lib\\site-packages\\openvino\\_ov_api.py\", line 601, in read_model\n    return Model(super().read_model(model, config=config))\n                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:84:\nCheck 'false' failed at src\\frontends\\common_translators\\src\\unconverted_ops_report.cpp:152:\nFrontEnd API failed with OpConversionFailure:\nModel wasn't fully converted. Failed operations detailed log:\n-- QLinearMatMul-11 with a message:\nWhile validating ONNX node '<Node(QLinearMatMul): /encoder/layer.0/attention/self/query/MatMul_output_0_quantized>': Check '(shape_size(node_shape) == 1)' failed at src\\frontends\\onnx\\frontend\\src\\utils\\reshape.cpp:92:\nFrontEnd API failed with GeneralFailure:\nScalar value can't be derived from a node with [384]\n\n-- com.microsoft.QLinearAdd with a message:\nCheck '((A.get_element_type() == element::i8 || A.get_element_type() == element::u8) && (B.get_element_type() == element::i8 || B.get_element_type() == element::u8) && (A_zero_point.get_element_type() == element::i8 || A_zero_point.get_element_type() == element::u8) && (B_zero_point.get_element_type() == element::i8 || B_zero_point.get_element_type() == element::u8))' failed at src\\frontends\\onnx\\frontend\\src\\op\\com.microsoft\\qlinear_ops.cpp:59:\nWhile validating ONNX node '<Node(QLinearAdd): /encoder/layer.0/attention/self/query/Add_output_0_quantized>':\nAll inputs (A, B, A_zero_point, B_zero_point) must be either int8 or uint8. Got A: i8, B: dynamic, A_zero_point: i8, B_zero_point: i8\n\n-- com.microsoft.QLinearMul with a message:\nCheck '((A.get_element_type() == element::i8 || A.get_element_type() == element::u8) && (B.get_element_type() == element::i8 || B.get_element_type() == element::u8) && (A_zero_point.get_element_type() == element::i8 || A_zero_point.get_element_type() == element::u8) && (B_zero_point.get_element_type() == element::i8 || B_zero_point.get_element_type() == element::u8))' failed at src\\frontends\\onnx\\frontend\\src\\op\\com.microsoft\\qlinear_ops.cpp:59:\nWhile validating ONNX node '<Node(QLinearMul): /encoder/layer.0/intermediate/intermediate_act_fn/Mul_output_0_quantized>':\nAll inputs (A, B, A_zero_point, B_zero_point) must be either int8 or uint8. Got A: dynamic, B: i8, A_zero_point: i8, B_zero_point: i8\n\nSummary:\n-- Conversion is failed for: QLinearMatMul-11, com.microsoft.QLinearAdd, com.microsoft.QLinearMul\n\n\n"
+  }
+ },
+ "q6": {
+  "qdq_aggressive_true": {
+   "cfg": {
+    "NPU_QDQ_OPTIMIZATION_AGGRESSIVE": "True"
+   },
+   "cos": [
+    0.3871,
+    0.3663,
+    0.399,
+    0.3934,
+    0.3691,
+    0.3189
+   ],
+   "cos_min": 0.3189,
+   "compile_s": 3.06,
+   "verdict": "FAIL"
+  },
+  "precision_hint_f32": {
+   "cfg": {
+    "INFERENCE_PRECISION_HINT": "<Type: 'float32'>"
+   },
+   "verdict": "ERROR",
+   "error": "RuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:120:\nException from src\\inference\\src\\dev\\plugin.cpp:54:\nException from src\\plugins\\intel_npu\\src\\al\\include\\intel_npu/config/config.hpp:398:\nFailed to parse 'INFERENCE_PRECISION_HINT' option : Exception from src\\plugins\\intel_npu\\src\\al\\include\\intel_npu/config/options.hpp:159:\nWrong value f32 for property key INFERENCE_PRECISION_HINT. Supported values: f16, i8\n\n\n\n",
+   "traceback": "Traceback (most recent call last):\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 155, in main\n    comp, names, cs_ = compile_m(core, STOCK, \"NPU\", 1, ctag, cfg_extra=cfg)\n                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\npu-quant-hunt\\quant_variants.py\", line 82, in compile_m\n    comp = core.compile_model(model, device, cfg)\n  File \"D:\\npu-fixture\\venv\\Lib\\site-packages\\openvino\\_ov_api.py\", line 646, in compile_model\n    super().compile_model(model, device_name, {} if config is None else config),\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exception from src\\inference\\src\\cpp\\core.cpp:120:\nException from src\\inference\\src\\dev\\plugin.cpp:54:\nException from src\\plugins\\intel_npu\\src\\al\\include\\intel_npu/config/config.hpp:398:\nFailed to parse 'INFERENCE_PRECISION_HINT' option : Exception from src\\plugins\\intel_npu\\src\\al\\include\\intel_npu/config/options.hpp:159:\nWrong value f32 for property key INFERENCE_PRECISION_HINT. Supported values: f16, i8\n\n\n\n\n"
+  },
+  "perf_hint_throughput": {
+   "cfg": {
+    "PERFORMANCE_HINT": "PerformanceMode.THROUGHPUT"
+   },
+   "cos": [
+    0.3871,
+    0.3663,
+    0.399,
+    0.3934,
+    0.3691,
+    0.3189
+   ],
+   "cos_min": 0.3189,
+   "compile_s": 3.12,
+   "verdict": "FAIL"
+  }
+ }
+}

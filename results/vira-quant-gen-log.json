@@ -1,0 +1,57 @@
+{
+ "variants": {
+  "nncf": {
+   "params": {
+    "api": "nncf.quantize(model, Dataset) defaults",
+    "subset": 32
+   },
+   "path": "D:\\npu-quant-hunt\\model\\variants\\nncf_minilm.onnx",
+   "bytes": 22931265,
+   "sha256": "ccbcee04fb79680f215b3081b8f625871895adbcb32f8ca72194079f81415d27"
+  },
+  "ort_dyn_weights": {
+   "params": {
+    "api": "quantize_dynamic",
+    "weight_type": "QInt8"
+   },
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_dyn_weights.onnx",
+   "bytes": 22869072,
+   "sha256": "e13dcd11b0e1c4bf887ee1c80b203529b6eaecf844af14d8605e194e80d6021a"
+  },
+  "ort_static_qdq_perchannel": {
+   "params": {
+    "api": "quantize_static",
+    "format": "QDQ",
+    "per_channel": true
+   },
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qdq_perchannel.onnx",
+   "bytes": 23120205,
+   "sha256": "fde1aa4844f39b007e2a0f281e5569df0cf3cc4bf6472c577be87dc83126a232"
+  },
+  "ort_static_qdq_pertensor": {
+   "params": {
+    "api": "quantize_static",
+    "format": "QDQ",
+    "per_channel": false,
+    "activation_type": "QInt8",
+    "weight_type": "QInt8"
+   },
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qdq_pertensor.onnx",
+   "bytes": 23015877,
+   "sha256": "d875c4d58e1c30bf01a628ae3b93b1bcf51f3033e40e194497fb5c1bdd6dea3c"
+  },
+  "ort_static_qoperator": {
+   "params": {
+    "api": "quantize_static",
+    "format": "QOperator",
+    "per_channel": true
+   },
+   "path": "D:\\npu-quant-hunt\\model\\variants\\ort_static_qoperator.onnx",
+   "bytes": 22991335,
+   "sha256": "574b39d19e8f299cfdf66ae35a9b9e1d5c2569955512f7b376a9a88108673474"
+  }
+ },
+ "calibration_texts": 32,
+ "nncf_version": "3.4.0",
+ "ort_version": "1.32.0"
+}

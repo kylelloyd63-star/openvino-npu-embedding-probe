@@ -1,0 +1,207 @@
+{
+ "probe": "quant-hunt-q45",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "metric": "cos vs CPU execution of the SAME quantized graph; gate >= 0.99",
+ "devices": [
+  "CPU",
+  "GPU.0",
+  "GPU.1",
+  "NPU"
+ ],
+ "NPU.NPU_DRIVER_VERSION": "1005540",
+ "NPU.NPU_COMPILER_VERSION": "524291",
+ "NPU.FULL_DEVICE_NAME": "Intel(R) AI Boost",
+ "token_lengths": [
+  67,
+  61,
+  73,
+  62,
+  73,
+  57
+ ],
+ "cpu_quant_vs_fp32_drift": [
+  0.9909,
+  0.9886,
+  0.9879,
+  0.9907,
+  0.9892,
+  0.9908
+ ],
+ "cells": [
+  {
+   "tag": "npu_quant_native_b1",
+   "cos_vs_cpu_quant": [
+    0.3871,
+    0.3663,
+    0.399,
+    0.3934,
+    0.3691,
+    0.3189
+   ],
+   "cos_min": 0.3189,
+   "cos_mean": 0.3723,
+   "cos_vs_fp32_context": [
+    0.3839,
+    0.356,
+    0.3879,
+    0.3918,
+    0.3873,
+    0.3193
+   ],
+   "verdict": "FAIL",
+   "device": "NPU",
+   "batch": 1,
+   "compile_s": 2.75
+  },
+  {
+   "tag": "npu_quant_native_b6",
+   "cos_vs_cpu_quant": [
+    0.4732,
+    0.4818,
+    0.4562,
+    0.3772,
+    0.3799,
+    0.4212
+   ],
+   "cos_min": 0.3772,
+   "cos_mean": 0.4316,
+   "cos_vs_fp32_context": [
+    0.475,
+    0.4658,
+    0.4487,
+    0.373,
+    0.397,
+    0.4183
+   ],
+   "verdict": "FAIL",
+   "device": "NPU",
+   "batch": 6,
+   "compile_s": 12.53
+  },
+  {
+   "tag": "npu_quant_conc_b1",
+   "cos_vs_cpu_quant": [
+    0.3871,
+    0.3663,
+    0.399,
+    0.3934,
+    0.3691,
+    0.3189
+   ],
+   "cos_min": 0.3189,
+   "cos_mean": 0.3723,
+   "cos_vs_fp32_context": [
+    0.3839,
+    0.356,
+    0.3879,
+    0.3918,
+    0.3873,
+    0.3193
+   ],
+   "verdict": "FAIL",
+   "device": "NPU",
+   "batch": "concurrent-1x6",
+   "compile_s": 2.92
+  },
+  {
+   "tag": "gpu0_quant_b1",
+   "cos_vs_cpu_quant": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cos_min": NaN,
+   "cos_mean": NaN,
+   "cos_vs_fp32_context": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "verdict": "FAIL",
+   "device": "GPU.0",
+   "batch": 1,
+   "compile_s": 2.17
+  },
+  {
+   "tag": "gpu0_quant_b6",
+   "cos_vs_cpu_quant": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "cos_min": NaN,
+   "cos_mean": NaN,
+   "cos_vs_fp32_context": [
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ],
+   "verdict": "FAIL",
+   "device": "GPU.0",
+   "batch": 6,
+   "compile_s": 1.75
+  },
+  {
+   "tag": "gpu1_quant_b1",
+   "cos_vs_cpu_quant": [
+    0.9929,
+    0.9871,
+    0.993,
+    0.9934,
+    0.9922,
+    0.992
+   ],
+   "cos_min": 0.9871,
+   "cos_mean": 0.9918,
+   "cos_vs_fp32_context": [
+    0.9926,
+    0.9861,
+    0.9882,
+    0.9911,
+    0.9891,
+    0.9898
+   ],
+   "verdict": "FAIL",
+   "device": "GPU.1",
+   "batch": 1,
+   "compile_s": 3.01
+  },
+  {
+   "tag": "gpu1_quant_b6",
+   "cos_vs_cpu_quant": [
+    0.9982,
+    0.9981,
+    0.9962,
+    0.9981,
+    0.9974,
+    0.9962
+   ],
+   "cos_min": 0.9962,
+   "cos_mean": 0.9974,
+   "cos_vs_fp32_context": [
+    0.991,
+    0.987,
+    0.9885,
+    0.99,
+    0.9888,
+    0.9912
+   ],
+   "verdict": "EXACT",
+   "device": "GPU.1",
+   "batch": 6,
+   "compile_s": 2.22
+  }
+ ]
+}

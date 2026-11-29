@@ -1,0 +1,13 @@
+{
+ "src": "D:\\npu-probe5\\model\\model.onnx",
+ "dst": "D:\\npu-quant-hunt\\model\\variants\\e5_weightsonly_stripped.onnx",
+ "bytes": 69405891,
+ "sha256": "00e32203b69fdfb92a1a8739a02f284854129af953e50b34a27433d049ef02f0",
+ "matmuls_quantized": 72,
+ "dead_dropped": 72,
+ "matmul_audit": {
+  "int8": 72,
+  "fp32": 0,
+  "other": 24
+ }
+}

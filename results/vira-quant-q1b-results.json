@@ -1,0 +1,676 @@
+{
+ "probe": "quant-hunt-q1b-layer0-walk",
+ "openvino_version": "2026.4.1-22982-e213a147257-releases/2026/4",
+ "q1b_cpu_n_outputs": 63,
+ "q1b_npu_n_outputs": 63,
+ "walk": [
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    384
+   ],
+   "chunk0_cos": 0.9997,
+   "chunk0_maxabsdiff": 0.0001,
+   "chunk3_cos": 0.9997,
+   "chunk3_maxabsdiff": 0.0001
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 187.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 187.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 179.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 179.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 187.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 187.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/MatMul_output_0",
+   "node": "/encoder/layer.0/attention/self/query/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0696,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0696
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/MatMul_output_0",
+   "node": "/encoder/layer.0/attention/self/key/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0559,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0559
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/MatMul_output_0",
+   "node": "/encoder/layer.0/attention/self/value/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 0.9997,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9997,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/query/Add_output_0",
+   "node": "/encoder/layer.0/attention/self/query/Add",
+   "op": "Add",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0704,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0704
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/key/Add_output_0",
+   "node": "/encoder/layer.0/attention/self/key/Add",
+   "op": "Add",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.056,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.056
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/value/Add_output_0",
+   "node": "/encoder/layer.0/attention/self/value/Add",
+   "op": "Add",
+   "dims": [
+    null,
+    null,
+    384
+   ],
+   "chunk0_cos": 0.9997,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9997,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_2_output_0",
+   "node": "/encoder/layer.0/attention/self/Reshape_2",
+   "op": "Reshape",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0704,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0704
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_output_0",
+   "node": "/encoder/layer.0/attention/self/Reshape",
+   "op": "Reshape",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.056,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.056
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_1_output_0",
+   "node": "/encoder/layer.0/attention/self/Reshape_1",
+   "op": "Reshape",
+   "dims": [],
+   "chunk0_cos": 0.9997,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9997,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_1_output_0",
+   "node": "/encoder/layer.0/attention/self/Transpose_1",
+   "op": "Transpose",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0704,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0704
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_2_output_0",
+   "node": "/encoder/layer.0/attention/self/Transpose_2",
+   "op": "Transpose",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.056,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.056
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_output_0",
+   "node": "/encoder/layer.0/attention/self/Transpose",
+   "op": "Transpose",
+   "dims": [],
+   "chunk0_cos": 0.9997,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9997,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/MatMul_output_0",
+   "node": "/encoder/layer.0/attention/self/MatMul",
+   "op": "MatMul",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 3.703,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 3.703
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Div_output_0",
+   "node": "/encoder/layer.0/attention/self/Div",
+   "op": "Div",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.6749,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.6749
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Add_output_0",
+   "node": "/encoder/layer.0/attention/self/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 3.4028234663852886e+38,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 3.4028234663852886e+38
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Softmax_output_0",
+   "node": "/encoder/layer.0/attention/self/Softmax",
+   "op": "Softmax",
+   "dims": [],
+   "chunk0_cos": 0.9999,
+   "chunk0_maxabsdiff": 0.0803,
+   "chunk3_cos": 0.9999,
+   "chunk3_maxabsdiff": 0.052
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/MatMul_1_output_0",
+   "node": "/encoder/layer.0/attention/self/MatMul_1",
+   "op": "MatMul",
+   "dims": [],
+   "chunk0_cos": 0.9976,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9959,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Transpose_3_output_0",
+   "node": "/encoder/layer.0/attention/self/Transpose_3",
+   "op": "Transpose",
+   "dims": [],
+   "chunk0_cos": 0.9976,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9959,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/self/Reshape_3_output_0",
+   "node": "/encoder/layer.0/attention/self/Reshape_3",
+   "op": "Reshape",
+   "dims": [],
+   "chunk0_cos": 0.9976,
+   "chunk0_maxabsdiff": 0.8096,
+   "chunk3_cos": 0.9959,
+   "chunk3_maxabsdiff": 1.003
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    384
+   ],
+   "chunk0_cos": 0.5333,
+   "chunk0_maxabsdiff": 0.0001,
+   "chunk3_cos": 0.5379,
+   "chunk3_maxabsdiff": 0.0001
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [],
+   "chunk0_cos": 0.9985,
+   "chunk0_maxabsdiff": 3073.0,
+   "chunk3_cos": 0.9977,
+   "chunk3_maxabsdiff": 3578.0
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/MatMul_output_0",
+   "node": "/encoder/layer.0/attention/output/dense/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.1481,
+   "chunk0_maxabsdiff": 0.9186,
+   "chunk3_cos": 0.2034,
+   "chunk3_maxabsdiff": 0.9361
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/dense/Add_output_0",
+   "node": "/encoder/layer.0/attention/output/dense/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": -0.0379,
+   "chunk0_maxabsdiff": 0.9186,
+   "chunk3_cos": -0.0226,
+   "chunk3_maxabsdiff": 0.9361
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/Add_output_0",
+   "node": "/encoder/layer.0/attention/output/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9662,
+   "chunk0_maxabsdiff": 0.9185,
+   "chunk3_cos": 0.9692,
+   "chunk3_maxabsdiff": 0.9364
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean",
+   "op": "ReduceMean",
+   "dims": [],
+   "chunk0_cos": 0.9487,
+   "chunk0_maxabsdiff": 0.0189,
+   "chunk3_cos": 0.9273,
+   "chunk3_maxabsdiff": 0.0196
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Sub_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Sub",
+   "op": "Sub",
+   "dims": [],
+   "chunk0_cos": 0.9662,
+   "chunk0_maxabsdiff": 0.9192,
+   "chunk3_cos": 0.9692,
+   "chunk3_maxabsdiff": 0.9393
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Pow_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Pow",
+   "op": "Pow",
+   "dims": [],
+   "chunk0_cos": 0.9984,
+   "chunk0_maxabsdiff": 1.9067,
+   "chunk3_cos": 0.9985,
+   "chunk3_maxabsdiff": 1.836
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_1_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/ReduceMean_1",
+   "op": "ReduceMean",
+   "dims": [],
+   "chunk0_cos": 0.9992,
+   "chunk0_maxabsdiff": 0.0584,
+   "chunk3_cos": 0.9992,
+   "chunk3_maxabsdiff": 0.0723
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Add_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9992,
+   "chunk0_maxabsdiff": 0.0584,
+   "chunk3_cos": 0.9992,
+   "chunk3_maxabsdiff": 0.0723
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Sqrt_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Sqrt",
+   "op": "Sqrt",
+   "dims": [],
+   "chunk0_cos": 0.9998,
+   "chunk0_maxabsdiff": 0.0654,
+   "chunk3_cos": 0.9998,
+   "chunk3_maxabsdiff": 0.0575
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Div_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Div",
+   "op": "Div",
+   "dims": [],
+   "chunk0_cos": 0.965,
+   "chunk0_maxabsdiff": 1.6861,
+   "chunk3_cos": 0.968,
+   "chunk3_maxabsdiff": 1.6293
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Mul_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.971,
+   "chunk0_maxabsdiff": 1.1338,
+   "chunk3_cos": 0.9729,
+   "chunk3_maxabsdiff": 0.7858
+  },
+  {
+   "tensor": "/encoder/layer.0/attention/output/LayerNorm/Add_1_output_0",
+   "node": "/encoder/layer.0/attention/output/LayerNorm/Add_1",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9725,
+   "chunk0_maxabsdiff": 1.1349,
+   "chunk3_cos": 0.9744,
+   "chunk3_maxabsdiff": 0.7869
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    1536
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [],
+   "chunk0_cos": 0.9475,
+   "chunk0_maxabsdiff": 5644.0,
+   "chunk3_cos": 0.9553,
+   "chunk3_maxabsdiff": 5559.0
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/MatMul_output_0",
+   "node": "/encoder/layer.0/intermediate/dense/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.951,
+   "chunk0_maxabsdiff": 3.0149,
+   "chunk3_cos": 0.958,
+   "chunk3_maxabsdiff": 3.2887
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/dense/Add_output_0",
+   "node": "/encoder/layer.0/intermediate/dense/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9587,
+   "chunk0_maxabsdiff": 3.0144,
+   "chunk3_cos": 0.9647,
+   "chunk3_maxabsdiff": 3.2893
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Div_output_0",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Div",
+   "op": "Div",
+   "dims": [],
+   "chunk0_cos": 0.9587,
+   "chunk0_maxabsdiff": 2.1319,
+   "chunk3_cos": 0.9647,
+   "chunk3_maxabsdiff": 2.3261
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Erf_output_0",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Erf",
+   "op": "Erf",
+   "dims": [],
+   "chunk0_cos": 0.9552,
+   "chunk0_maxabsdiff": 1.7362,
+   "chunk3_cos": 0.9631,
+   "chunk3_maxabsdiff": 1.6508
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Add_output_0",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9732,
+   "chunk0_maxabsdiff": 1.7362,
+   "chunk3_cos": 0.9777,
+   "chunk3_maxabsdiff": 1.6508
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_output_0",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.9132,
+   "chunk0_maxabsdiff": 5.9328,
+   "chunk3_cos": 0.9281,
+   "chunk3_maxabsdiff": 5.3239
+  },
+  {
+   "tensor": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1_output_0",
+   "node": "/encoder/layer.0/intermediate/intermediate_act_fn/Mul_1",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.9132,
+   "chunk0_maxabsdiff": 2.9664,
+   "chunk3_cos": 0.9281,
+   "chunk3_maxabsdiff": 2.6622
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_quant_scales_mul:0",
+   "node": "/encoder/layer.0/output/dense/MatMul_quant_scales_mul",
+   "op": "Mul",
+   "dims": [
+    384
+   ],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 0.0006,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 0.0005
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_output_0_output_quantized_cast_output",
+   "node": "/encoder/layer.0/output/dense/MatMul_output_0_output_quantized_cast",
+   "op": "Cast",
+   "dims": [],
+   "chunk0_cos": 0.7673,
+   "chunk0_maxabsdiff": 4284.0,
+   "chunk3_cos": 0.7882,
+   "chunk3_maxabsdiff": 3602.0
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/MatMul_output_0",
+   "node": "/encoder/layer.0/output/dense/MatMul_quant_output_scale_mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.9662,
+   "chunk0_maxabsdiff": 9.3313,
+   "chunk3_cos": 0.9695,
+   "chunk3_maxabsdiff": 7.7867
+  },
+  {
+   "tensor": "/encoder/layer.0/output/dense/Add_output_0",
+   "node": "/encoder/layer.0/output/dense/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9654,
+   "chunk0_maxabsdiff": 9.3156,
+   "chunk3_cos": 0.9687,
+   "chunk3_maxabsdiff": 7.7711
+  },
+  {
+   "tensor": "/encoder/layer.0/output/Add_output_0",
+   "node": "/encoder/layer.0/output/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9814,
+   "chunk0_maxabsdiff": 9.187,
+   "chunk3_cos": 0.9823,
+   "chunk3_maxabsdiff": 7.6709
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/ReduceMean_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/ReduceMean",
+   "op": "ReduceMean",
+   "dims": [],
+   "chunk0_cos": 0.9983,
+   "chunk0_maxabsdiff": 0.0164,
+   "chunk3_cos": 0.9984,
+   "chunk3_maxabsdiff": 0.0146
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Sub_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Sub",
+   "op": "Sub",
+   "dims": [],
+   "chunk0_cos": 0.9814,
+   "chunk0_maxabsdiff": 9.113,
+   "chunk3_cos": 0.9823,
+   "chunk3_maxabsdiff": 7.5963
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Pow_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Pow",
+   "op": "Pow",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 3889.832,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 3252.1406
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/ReduceMean_1_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/ReduceMean_1",
+   "op": "ReduceMean",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 10.1303,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 8.462
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Add_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Add",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 1.0,
+   "chunk0_maxabsdiff": 10.1303,
+   "chunk3_cos": 1.0,
+   "chunk3_maxabsdiff": 8.462
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Sqrt_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Sqrt",
+   "op": "Sqrt",
+   "dims": [],
+   "chunk0_cos": 0.9996,
+   "chunk0_maxabsdiff": 0.4611,
+   "chunk3_cos": 0.9998,
+   "chunk3_maxabsdiff": 0.3832
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Div_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Div",
+   "op": "Div",
+   "dims": [],
+   "chunk0_cos": 0.9656,
+   "chunk0_maxabsdiff": 1.7371,
+   "chunk3_cos": 0.9669,
+   "chunk3_maxabsdiff": 1.8393
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Mul_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Mul",
+   "op": "Mul",
+   "dims": [],
+   "chunk0_cos": 0.9652,
+   "chunk0_maxabsdiff": 0.9377,
+   "chunk3_cos": 0.9662,
+   "chunk3_maxabsdiff": 0.9825
+  },
+  {
+   "tensor": "/encoder/layer.0/output/LayerNorm/Add_1_output_0",
+   "node": "/encoder/layer.0/output/LayerNorm/Add_1",
+   "op": "Add",
+   "dims": [],
+   "chunk0_cos": 0.9638,
+   "chunk0_maxabsdiff": 0.9376,
+   "chunk3_cos": 0.9648,
+   "chunk3_maxabsdiff": 0.9826
+  }
+ ]
+}
