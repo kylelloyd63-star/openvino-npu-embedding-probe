@@ -7,7 +7,7 @@
   "npu_driver_version": "32.0.100.5540",
   "npu_driver_date": "2026-08-19",
   "python": "3.13.17",
-  "python_env": "lane venv (D:\\tidepool-npu\\venv on the measuring host)",
+  "python_env": "lane venv on the measuring host",
   "numpy": "2.5.5",
   "tokenizers": "0.23.3",
   "model_sha256_verified": {
