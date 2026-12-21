@@ -7,15 +7,15 @@ FP32 CPU reference.
 
 Configurations exercised:
   CPU  FP32       batch 1, 6   (reference + control)
-  CPU  quantized  batch 1, 6   (control: normal quantization drift)
+  CPU  quantized  batch 1, 6   (control vs CPU FP32)
   NPU  FP32       batch 1, 2, 6
   NPU  quantized  batch 1, 6
 
 Recipe (identical to the original measurement): static sequence length 256,
 right-padding with pad id 0, token_type_ids from the tokenizer, mean-pooling
 over the attention mask in float64, L2 normalization, cosine vs the FP32 CPU
-reference, pass gate >= 0.99 per input. Every NPU cell compiles with a FRESH
-per-cell cache directory so results cannot come from a stale compiled blob.
+reference, pass gate >= 0.99 per input. Each run uses a new temporary
+OpenVINO CACHE_DIR per cell. Driver-internal caches are outside this check.
 
 Model files are NOT bundled. Place them in ./model/ (see model/README.md):
   model.onnx            FP32 export,      SHA-256 pinned below
@@ -25,10 +25,10 @@ The script verifies the hashes before running and aborts on mismatch
 (pass --allow-hash-mismatch to run anyway; the mismatch is recorded).
 
 Usage:
-  python probe.py [--compiler default|driver|plugin] [--out results-run.json]
+  python probe.py [--require-npu] [--compiler default|driver|plugin] [--out FILE]
 
-Requires: Windows with an Intel AI Boost NPU for the NPU cells (CPU cells run
-anywhere), openvino 2026.4.1, tokenizers, numpy — see VERSIONS.md.
+NPU cells require an Intel NPU visible to OpenVINO. CPU-only runs cannot
+confirm the reported NPU behavior. See VERSIONS.md for tested stacks.
 """
 
 import argparse
@@ -36,6 +36,7 @@ import hashlib
 import json
 import os
 import sys
+import tempfile
 import time
 
 import numpy as np
@@ -65,6 +66,8 @@ def load_inputs():
 
     with open(os.path.join(HERE, "synthetic_inputs.json"), encoding="utf-8") as f:
         texts = json.load(f)["sentences"]
+    if len(texts) != 6 or not all(isinstance(t, str) and t.strip() for t in texts):
+        raise ValueError("expected six nonempty sentences")
     tok = Tokenizer.from_file(os.path.join(MODEL_DIR, "tokenizer.json"))
     tok.enable_truncation(max_length=SEQ)
     tok.enable_padding(length=SEQ, pad_id=0, pad_token="[PAD]")
@@ -77,15 +80,25 @@ def load_inputs():
 
 
 def pool(hidden, mask):
+    if hidden.ndim != 3 or hidden.shape[:2] != mask.shape or not np.isfinite(hidden).all():
+        raise ValueError("invalid hidden state shape or non-finite output")
     m = mask.astype(np.float64)
     pooled = (hidden.astype(np.float64) * m[:, :, None]).sum(axis=1) / np.clip(
         m.sum(axis=1, keepdims=True), 1e-9, None
     )
-    return pooled / np.clip(np.linalg.norm(pooled, axis=1, keepdims=True), 1e-12, None)
+    lengths = np.linalg.norm(pooled, axis=1, keepdims=True)
+    if not np.isfinite(lengths).all() or np.any(lengths <= 1e-12):
+        raise ValueError("cannot normalize zero or non-finite embeddings")
+    return pooled / lengths
 
 
 def cos_rows(a, b):
-    return [round(float(x), 4) for x in np.sum(a * b, axis=1)]
+    if a.shape != b.shape or a.ndim != 2:
+        raise ValueError("embedding shape differs from reference")
+    scores = np.sum(a * b, axis=1)
+    if not np.isfinite(scores).all():
+        raise ValueError("non-finite cosine")
+    return scores.tolist()
 
 
 def run_batched(compiled, names, ids, mask, tt, batch):
@@ -101,7 +114,7 @@ def run_batched(compiled, names, ids, mask, tt, batch):
         idx = real + [0] * (batch - len(real))  # pad final group by repeating input 0
         out = compiled(feed(idx))
         hidden = np.asarray(list(out.values())[0])
-        rows.append(hidden[: len(real)])
+        rows.append(hidden[: len(real)].copy())
     return np.concatenate(rows, axis=0)
 
 
@@ -123,7 +136,7 @@ def run_cell(core, model_path, device, batch, ids, mask, tt, ref_emb, extra_cfg,
         cs = cos_rows(emb, ref_emb)
         cell["cos_vs_ref"] = cs
         cell["cos_min"] = min(cs)
-        cell["cos_mean"] = round(float(np.mean(cs)), 4)
+        cell["cos_mean"] = float(np.mean(cs))
         cell["verdict"] = "PASS" if min(cs) >= GATE else "FAIL"
         del compiled
     except Exception as e:  # record, don't crash the whole table
@@ -143,13 +156,17 @@ def main():
     ap.add_argument("--allow-hash-mismatch", action="store_true",
                     help="run even if a model file's SHA-256 differs from the pinned value")
     ap.add_argument("--out", default=None, help="write results JSON here")
+    ap.add_argument("--require-npu", action="store_true",
+                    help="stop if OpenVINO does not list an NPU")
     args = ap.parse_args()
+    hashes = {}
 
     for name, pinned in PINNED_SHA256.items():
         path = os.path.join(MODEL_DIR, name)
         if not os.path.exists(path):
             sys.exit(f"missing model file: {path} (see model/README.md)")
         actual = sha256_of(path)
+        hashes[name] = actual
         if actual != pinned:
             msg = f"SHA-256 mismatch for {name}:\n  pinned {pinned}\n  actual {actual}"
             if not args.allow_hash_mismatch:
@@ -161,12 +178,18 @@ def main():
     print(f"OpenVINO {ov.__version__}")
     core = ov.Core()
     print("devices:", core.available_devices)
+    if args.require_npu and "NPU" not in core.available_devices:
+        sys.exit("NPU required but not visible to OpenVINO")
+    with tempfile.TemporaryDirectory(prefix="embedding-probe-") as cache_root:
+        measure(args, hashes, ov, core, cache_root)
+
+
+def measure(args, hashes, ov, core, cache_root):
     ids, mask, tt, lens = load_inputs()
     print("token lengths:", lens)
 
     fp32 = os.path.join(MODEL_DIR, "model.onnx")
     quant = os.path.join(MODEL_DIR, "model_quantized.onnx")
-    cache_root = os.path.join(HERE, "cache")
     cells = []
 
     # Reference: CPU FP32, batch 1, computed directly; every other cell is
@@ -213,12 +236,18 @@ def main():
         "token_lengths": lens,
         "compiler": args.compiler,
         "gate": GATE,
+        "model_sha256": hashes,
+        "model_hashes_match": hashes == PINNED_SHA256,
+        "input_sha256": sha256_of(os.path.join(HERE, "synthetic_inputs.json")),
+        "sequence_length": SEQ,
         "cells": cells,
     }
     out_path = args.out or os.path.join(HERE, "probe-run-results.json")
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(result, f, indent=2)
+        json.dump(result, f, indent=2, allow_nan=False)
     print("wrote", out_path)
+    if any(c["verdict"] == "ERROR" for c in cells):
+        sys.exit("One or more cells could not be scored")
 
 
 if __name__ == "__main__":

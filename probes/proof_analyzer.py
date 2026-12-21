@@ -11,7 +11,7 @@ import json, os, sys
 import numpy as np
 
 # Config: PROOF_TENSORS_DIR points at the saved raw-tensor folder
-# (on the originating VM: ~/workspace/npu-wave-lab/pool/proof-tensors).
+# The original tensor files are outside this repository.
 TD = os.environ.get("PROOF_TENSORS_DIR", "proof-tensors")
 GATE = 0.99
 

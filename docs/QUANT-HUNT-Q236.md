@@ -1,11 +1,15 @@
-# QUANT HUNT Q2 + Q3 + Q6 — Receipts (2026-11-27, Cross-Fleet NPU lane)
+# Quantization variants and compiler settings
 
-**Headline: Q2e — a hand-built TRUE weights-only INT8 graph — is EXACT on the NPU at batch 1 (min cos 0.9996 vs its own CPU execution).** Every other scheme/toolchain/lever failed. The exact cell is a *first success*: it is being carried through Kyle's multi-route proof bar (fresh ×3, independent measurement, ORT reference, generalization, adversarial) before being declared done — proof package lands separately. Raw: `pool/vira-quant-variants-results.json`, `pool/vira-quant-q2e-results.json`, `pool/vira-quant-gen-log.json`; Vira `D:\npu-quant-hunt\`.
+27 November 2026. One weights-only INT8 variant reached a minimum cosine
+of 0.9996 against CPU execution of the same graph at batch 1. Historical
+`EXACT` labels mean a minimum cosine of at least 0.99.
 
-Metric throughout: cos vs CPU execution of the *same* graph; EXACT = min ≥ 0.99. Canonical fixture, seq-256.
+[Variants](../results/vira-quant-variants-results.json) ·
+[Weights only](../results/vira-quant-q2e-results.json) ·
+[Conversion log](../results/vira-quant-gen-log.json)
 
-## Q3 — NNCF requantization: **REFUTED**
-FP32 MiniLM quantized with OpenVINO's own NNCF 3.4.0 (default `nncf.quantize`, calibrated on canonical 6 + 26 backlog texts), graph SHA `ccbcee04…`:
+## Q3 — NNCF requantization: measured results
+FP32 MiniLM quantized with OpenVINO's own NNCF 3.4.0 (default `nncf.quantize`, calibrated on canonical 6 + 26 additional texts), graph SHA `ccbcee04…`:
 
 | Cell | Min cos | Verdict |
 |---|---|---|
@@ -28,7 +32,7 @@ Q2e construction (quant_q2wo_prep.py): every weight-bearing MatMul in the FP32 g
 
 **Mechanism attribution (now triangulated three ways):** static activation quantization (the QDQ pattern) is the corrupt path — (i) Q1 localized the first catastrophic divergence to a QDQ MatMul; (ii) removing activation quantization entirely (Q2e) restores exactness; (iii) dynamic activation quantization (Q2a) loses only ~0.07 where static QDQ loses ~0.68. Weight quantization alone is executed faithfully.
 
-## Q6 — property sweep on the stock graph: **all levers dead**
+## Q6 — property sweep on the stock graph: settings tested
 
 | Lever | Result |
 |---|---|
@@ -36,9 +40,4 @@ Q2e construction (quant_q2wo_prep.py): every weight-bearing MatMul in the FP32 g
 | `PERFORMANCE_HINT=THROUGHPUT` | min 0.3189 — identical (numerics untouched, as expected) |
 | `INFERENCE_PRECISION_HINT=f32` | **rejected by the plugin** — supported values are only `f16`, `i8`; not a lever that exists |
 
-Combined with probe 3 (both documented QDQ toggles inert) and the compiler probe (both compiler types identical), **no configuration surface on this stack changes the quantized outcome**. The only variables that matter are in the graph itself (Q2) — and only weights-only survives.
-
-## Status
-- Workaround hunt: one survivor (Q2e), proof pending.
-- Culprit: QDQ activation-quantization lowering in the NPU compiler (Q1 op-level + Q2/Q3 triangulation).
-- Remaining per orders: the multi-route proof package for Q2e + Q1's naming, then the post-completion branches.
+The settings tested here did not resolve the observed discrepancy. See the [follow-up comparisons](QUANT-PROOF-CONSOLIDATED.md).

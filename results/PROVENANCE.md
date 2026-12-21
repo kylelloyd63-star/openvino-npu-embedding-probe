@@ -1,12 +1,22 @@
-# Provenance — where every number in this folder came from
+# How to read the measurements
 
-All measurements were taken on 2026-11-27 by the measuring lab's NPU probe
-lane (four probe runs, "probes 1–4") on the configuration pinned in
-`../VERSIONS.md`, using a fixed 6-input probe set (token lengths
-67/61/73/62/73/57 at sequence length 256). The files here are the numeric
-results extracted from the lane's raw output files; each file below names its
-source receipt document. Per-input cosines are against the FP32 CPU reference
-(mean-pool over attention mask in float64, L2-normalized); gate ≥ 0.99.
+## Public six-sentence fixture
+
+[The Windows rerun](rerun-2026-11-27.json) records the public fixture,
+model hashes and nine cells under `raw_probe_output`. Each row contains
+six cosines rounded to four places. A historical `MATCH` describes the
+expected pattern, including failures. A historical `exact` or 1.0 can
+mean agreement at displayed precision. Only explicit byte comparisons
+establish bit identity. Both quantized CPU minima miss 0.99.
+
+## Original six-input fixture
+
+The four files below summarize runs from 27 November 2026 on the
+[pinned Windows system](../VERSIONS.md). The original texts had token lengths
+67/61/73/62/73/57 at sequence length 256. Original record names are included
+for traceability. The source documents and tensors are outside this package.
+The reference is CPU FP32, mean-pooled over the attention mask in float64
+and L2-normalized. The similarity threshold is 0.99 per input.
 
 | File in this folder | Probe | Source receipt document | Source raw output |
 |---|---|---|---|
@@ -19,7 +29,7 @@ Headline numbers and their sources:
 
 | Number | Value | Source |
 |---|---|---|
-| NPU FP32 batch-1 cosine | 1.0 ×6 (exact) | All four probes (control cell in each) |
+| NPU FP32 batch-1 cosine | 1.0 ×6 (rounded) | Original control measurements |
 | NPU FP32 batch-2 min cosine | **0.1630** (per-input 0.2178, 0.3653, 0.1630, 0.3084, 0.3382, 0.2655) | Probe 3, `VIRA-DEEPENING-RECEIPTS.md` §2; reproduced bit-identically in probe 4 (`DRIVER-BISECT-RECEIPTS.md` §4) |
 | NPU FP32 batch-6 min cosine | 0.2303 | Probe 1 (`VIRA-SPACE-PROBE-RECEIPTS.md` §2, arm 3b); replicated exactly in probes 2, 3, 4 |
 | NPU quantized batch-1 min cosine | 0.3379 (driver 4778); 0.3193 (driver 5540) | Probe 3 §3 (4778); probe 4 §4 (5540) |
@@ -27,10 +37,22 @@ Headline numbers and their sources:
 | CPU quantized drift (control) | min 0.986 (batch 1), 0.989 (batch 6) | Probe 1 §2, arm 2 |
 | Compiler A/B on FP32 batch-6 | PLUGIN output bit-identical to DRIVER output | Probe 2 §3–§4 |
 | Quant toggle cells | All 8 toggle cells numerically identical to default | Probe 3 §3 |
-| Model SHA-256 (FP32 / quantized / tokenizer) | see `../VERSIONS.md` | `NPU-WASH-RECEIPTS.md`; `MAC-NE-WASH-RECEIPTS.md` |
 
-Cross-checks that make the four probes mutually comparable: each probe
-computed its CPU FP32 reference fresh and verified it against the previous
-probes' saved references at cosine 1.0 ×6, and each probe's default cells
-replicated the earlier probes' published numbers exactly before any new
-variable was introduced.
+
+## Follow-up material
+
+The 23 additional files cover batch structure, graph variants, layer walks,
+version comparison and weights-only measurements. Some use CPU execution of
+the same graph as their reference. In those files `EXACT` is a historical
+threshold label. Check each reference before comparing scores.
+
+[proof_analyzer_output.json](proof_analyzer_output.json) preserves the original
+**console transcript** despite its suffix. It contains two JSON objects separated
+by `--- MINIMA ---` and a final status line. The [analyzer](../probes/proof_analyzer.py)
+requires unbundled tensors. The other 27 files with a `.json` suffix are JSON
+documents. Historical path strings in the original outputs describe the measuring
+machine. They are unnecessary for the public probe.
+
+See the [report](../docs/PROGRAM-FINAL-REPORT.md) for the model matrix and
+[the upstream record](https://github.com/openvinotoolkit/openvino/issues/40411)
+for external observations. The experiment logs are preserved byte for byte.

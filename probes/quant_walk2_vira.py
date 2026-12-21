@@ -8,8 +8,8 @@ os.environ.setdefault("NPU_BYPASS_UMD_CACHE", "1")
 import numpy as np
 
 # --- configuration -------------------------------------------------------
-# Lab paths are configurable via environment variables. On the originating
-# machine BASE was D:\npu-quant-hunt; it must contain chunks.json,
+# Select local paths with the environment variables below.
+# BASE must contain chunks.json,
 # tokenizer.json and the model graphs.
 BASE = os.environ.get("NPU_PROBE_BASE", "npu-quant-hunt")
 # -------------------------------------------------------------------------

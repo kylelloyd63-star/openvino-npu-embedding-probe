@@ -9,8 +9,8 @@ import numpy as np
 
 REP = sys.argv[1] if len(sys.argv) > 1 else "x"
 # --- configuration -------------------------------------------------------
-# Lab paths are configurable via environment variables. On the originating
-# machine BASE was D:\npu-quant-hunt; it must contain chunks.json,
+# Select local paths with the environment variables below.
+# BASE must contain chunks.json,
 # tokenizer.json and the model graphs.
 BASE = os.environ.get("NPU_PROBE_BASE", "npu-quant-hunt")
 # -------------------------------------------------------------------------

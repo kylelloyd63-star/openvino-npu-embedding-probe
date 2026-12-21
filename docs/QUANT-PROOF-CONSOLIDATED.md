@@ -1,31 +1,24 @@
-# QUANT HUNT — CONSOLIDATED PROOF PACKAGE (the inarguable standard)
+# Weights-only inference and scale comparisons
 
-Date: 2026-11-27 (ET). Machine: Vira — Intel Core Ultra (Arrow Lake) NPU "AI Boost",
-driver 32.0.100.5540, OpenVINO 2026.4.1-22982. Canonical fixture: 6 chunks,
-SHA-256 fd1e7ca3…, seq 256. Gate: min per-chunk cosine ≥ 0.99, NPU vs CPU
-execution OF THE SAME GRAPH.
+27 November 2026. Intel Core Ultra (Arrow Lake), driver 32.0.100.5540,
+OpenVINO 2026.4.1-22982. The original six texts have fixture digest
+fd1e7ca3… at sequence length 256. Historical `EXACT` labels mean the
+minimum cosine reached 0.99 against **CPU execution of the same graph**.
+The [report](PROGRAM-FINAL-REPORT.md) distinguishes this measure from
+similarity to a different, unquantized model.
 
-## The two claims under proof
+A per-tensor INT8 graph with weights passed through DequantizeLinear,
+floating-point activations and FP32 embedding Gather passed at batch 1.
+The layer comparisons below suggest a problem in scale handling for
+the stock graph. They cannot identify the specific compiler fault.
 
-**Claim A (workaround).** A hand-built TRUE weights-only INT8 graph — per-tensor
-symmetric INT8 weights re-fed through DequantizeLinear into every weight-bearing
-MatMul, activations never quantized, embedding Gather left FP32 — executes
-EXACTLY on this NPU at batch 1 (sequential or concurrent), where every
-activation-quantized graph corrupts at every batch size.
-
-**Claim B (culprit).** In the stock QDQ-quantized MiniLM graph, the first
-catastrophic divergence on the NPU is the output of the attention-output dense
-QDQ MatMul in layer 0 (cos 0.148 while every upstream tensor in the same layer
-is ≥ 0.9959); the defect lives in the NPU compiler's lowering of statically
-quantized (QDQ-pattern) MatMuls, and weight quantization alone is innocent.
-
-Graph under proof (all runs): `surgery_weightsonly_stripped.onnx` — 58,543,602 B,
+Graph tested (all runs): `surgery_weightsonly_stripped.onnx` — 58,543,602 B,
 SHA-256 224ea05410076bf08fec166bd4f8a57f7e50cb4e9c1e1cffbf12721f8c17dec9.
 Structural audit: 36 INT8 weight initializers; **36 of 36 weight-bearing MatMuls
 resolve to INT8; 0 resolve to FP32**; the 12 remaining MatMuls take two
 activation operands (attention scores/context) and have no weights by
 construction. Dead FP32 initializers stripped (101,012,178 → 58,543,602 B), so
-the graph cannot secretly execute FP32 weights.
+the source graph contains no FP32 copies of these weights. This check does not establish physical execution precision.
 
 ## Route 1 — fresh-process repetition ×3 ✅
 
@@ -43,10 +36,10 @@ exactly. Raw: results_proof_rep{1,2,3}.json + per-rep tensors.
 
 ## Route 2 — independent measurement ✅
 
-A separately written analyzer (pool/proof_analyzer.py, run on the VM — explicit
+A separately written analyzer (../probes/proof_analyzer.py — explicit
 per-chunk float64 loop pooling, plain dot-product cosines, masks rebuilt from
 recorded token lengths; no shared code with any probe) recomputed every
-headline number from the saved raw tensors (pool/proof-tensors/, 24 files):
+headline number from the saved raw tensors (unbundled tensor archive , 24 files):
 
 - Rep 1 recomputed FROM RAW HIDDEN STATES: sequential 0.9996, concurrent 0.9996.
 - The analyzer's pooled vectors agree with the probes' saved embeddings at
@@ -80,7 +73,7 @@ every variant), each model with its OWN tokenizer:
 | e5-small (BERT 12×384) | 72 MatMuls quantized, SHA 00e32203… | **0.9999** |
 | ModernBERT (22×768) | 88 MatMuls quantized, SHA edffeb9c… | **0.9997** |
 
-Generalization fixture — 60 further chunks (backlog ids 99–158) that played
+Generalization fixture — 60 further chunks that played
 no part in constructing or tuning the weights-only graph — it is built
 data-free, with no calibration (26 of the 60, ids 99–124, had served earlier
 as calibration texts for the rejected NNCF variant; restricting to the 34
@@ -115,7 +108,7 @@ stripped graph: **min cos 0.9996, mean 0.9997** over all 60. Exact anyway.
    FP32 native-batching signature, exactly as the two-regime model predicts.
    The recipe is weights-only × batch-1 driving; both halves are load-bearing.
 
-## Culprit claim (Claim B) — proof status
+## Layer comparisons
 
 MiniLM depth proof: QUANT-HUNT-Q1.md — embeddings boundary exact (1.0); layer-0
 walk: Q/K/V projections, scores, softmax, context all ≥ 0.9959; the
@@ -130,7 +123,7 @@ anywhere) is exact. Every graph containing statically quantized activations
 fails; the only exact quantized graph has none.
 
 Cross-model replication of the first-divergence walk ✅ (generic layer-0 walk,
-every float tensor exposed, chunk 0, tensors saved to pool/proof-tensors/
+every float tensor exposed, chunk 0, tensors saved to unbundled tensor archive
 walk2_*.npz and the decisive cosines independently recomputed from them):
 
 - **e5-small** (QOperator dialect, different exporter path): upstream computed
@@ -145,20 +138,14 @@ walk2_*.npz and the decisive cosines independently recomputed from them):
   (`.../attn/Wo/MatMul_quant_scales_mul`, cos **0.1121**), and that MatMul's
   output collapses to 0.034. 30 of 72 computed layer-0 tensors end below 0.99.
 
-**Generalized culprit statement (proven on 3 models, 2 graph dialects):**
-inside the first encoder layer, everything upstream of the quantized MatMuls
-is executed faithfully; the first catastrophic divergence is the quantized
-MatMuls' combined-scale path (the per-channel scale composition feeding the
-integer MatMul), with the attention-output projection the worst hit in two of
-three models and its scales path implicated in all three. Combined with the
-weights-only exactness (Claim A), the mechanism is triangulated from both
-sides: remove activation/scale quantization from the graph and the NPU is
-exact; every graph that carries it breaks at the scales first.
+## Interpretation and limits
 
-## What this does NOT claim
+The three layer comparisons point to combined scale handling around
+quantized matrix multiplications. These measurements can guide further
+tests of the compiler implementation. The model variants changed more
+than one variable, so a specific compiler mechanism remains a hypothesis.
 
-- Not a claim about other NPU generations, other drivers, or other OpenVINO
-  versions (the 2025.x bisect is Branch 2 of the follow-on package).
+- The experiments used the configurations in [the version record](../VERSIONS.md).
 - The two candidate sub-mechanisms inside the scales path (scale-vector
   reordering vs integer-accumulator handling) are not fully separated; the
   evidence (scale vectors disagreeing at cos 0.11–0.53 with ≤1e-4 abs diffs on
@@ -168,12 +155,10 @@ exact; every graph that carries it breaks at the scales first.
   0.949–0.966 vs FP32) is a model-quality question separate from execution
   faithfulness; per-channel weights-only is the recorded next step for it.
 
-## Artifact index
 
-- QUANT-HUNT-Q1.md (localization), QUANT-HUNT-Q236.md (schemes/NNCF/
-  sweep), QUANT-HUNT-Q45.md (concurrent/iGPU), QUANT-HUNT-Q2e via Q236 §Q2e,
-  SIM-QUANT-HUNT.md (the plan).
-- pool/proof_analyzer.py + proof_analyzer_output.json (route 2),
-  pool/proof-tensors/ (24 tensor files + 4 walk archives),
-  Vira D:\npu-quant-hunt\ results_proof_rep{1,2,3}.json, results_generalize.json,
-  results_ort_ref.json, results_walk2_{e5,mb}.json, gen reports + variant SHAs.
+## Files
+
+[Layer walk](QUANT-HUNT-Q1.md) · [Graph variants](QUANT-HUNT-Q236.md) ·
+[GPU controls](QUANT-HUNT-Q45.md) · [Analyzer](../probes/proof_analyzer.py) ·
+[Analyzer transcript](../results/proof_analyzer_output.json) ·
+[Results and limits](../results/PROVENANCE.md).

@@ -1,19 +1,23 @@
-# Manifest
+# Reproduction package
 
-Contents of this repository — reproduction package for
-`openvinotoolkit/openvino#40411` (NPU embedding corruption on
-`all-MiniLM-L6-v2`):
+| Material | What can be checked |
+|---|---|
+| [probe.py](probe.py), [inputs](synthetic_inputs.json), [requirements](requirements.txt) | Run the six-sentence MiniLM experiment with [external models](model/README.md) and the appropriate device. |
+| [Results](results/) | Four original summaries, a synthetic rerun and 23 follow-up files. [Provenance](results/PROVENANCE.md) describes coverage and limitations. |
+| [Report](docs/PROGRAM-FINAL-REPORT.md) and six technical notes | Compare configurations, metrics and unresolved questions. Historical filenames are retained for citation. |
+| [Seven follow-up scripts](probes/) | Inspect the methods. Some require external graphs, private inputs, additional libraries or unbundled tensors. |
+| [Verifier](verify.py) and tests | Check file integrity and the saved synthetic-run table without an accelerator. |
 
-- **results/** (23 JSONs) — raw outputs: FP32 native-batching root
-  cause, quantized-MatMul scale-path culprit, five-route proof,
-  cross-model walks (e5, ModernBERT), OpenVINO 2025.4 bisect.
-- **probes/** (7 scripts) — the probe/surgery/analyzer sources.
-  Paths are parameterized via environment variables
-  (`NPU_PROBE_BASE` and related) — see each script's header.
-- **docs/** (7 files) — write-ups; start with
-  `docs/PROGRAM-FINAL-REPORT.md`.
+## Verification
 
-Round 2 was published 2026-11-29 (commit `7faf16a`) and follow-up 4
-was posted to `openvinotoolkit/openvino#40411` the same day.
-Model sources and SHA-256 hashes for reproduction are in the
-README's "Reproducing" section.
+Run `python verify.py` in a Git checkout. It recomputes one SHA-256 for each
+tracked file except the checksum list itself. Untracked model files and local
+outputs are excluded. Raw result bytes retain their original line endings.
+A source archive without Git can use `sha256sum -c SHA256SUMS.txt` to verify
+listed files. Checksums detect differences relative to the list. Authenticity
+depends on trusting the source revision.
+
+After installing the prerequisites, run `python -m unittest -v` for CPU-only
+tests. To maintain the list, review and stage the intended changes, then run
+`python verify.py --write`, inspect the difference, and run `python verify.py`.
+Regenerating a list from untrusted files would accept those changes.
