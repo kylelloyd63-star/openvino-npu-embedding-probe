@@ -1,15 +1,18 @@
-# Model files go here (not bundled with this repo)
+# MiniLM model files
 
-Download the ONNX export of all-MiniLM-L6-v2 — the `onnx` folder of the
-Hugging Face repo `Xenova/all-MiniLM-L6-v2` — and place these three files in
-this directory:
+Use the [Xenova/all-MiniLM-L6-v2 export](https://huggingface.co/Xenova/all-MiniLM-L6-v2).
+Review the model publisher's terms. The repository does not include weights.
 
-- `model.onnx`
-- `model_quantized.onnx`
-- `tokenizer.json`
+| Download from the model repository | Save here |
+|---|---|
+| [onnx/model.onnx](https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx) | `model/model.onnx` |
+| [onnx/model_quantized.onnx](https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/onnx/model_quantized.onnx) | `model/model_quantized.onnx` |
+| [tokenizer.json](https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/tokenizer.json) | `model/tokenizer.json` |
 
-`probe.py` verifies each file's SHA-256 against the values the defect was
-reproduced with (see `../VERSIONS.md`) before running, and aborts on a
-mismatch. If your export's hash differs (a re-export can legitimately differ
-byte-for-byte), pass `--allow-hash-mismatch` — but note that a different file
-is a different fixture, and results should be reported as such.
+The tokenizer lives at the export root. Download the actual files and check for
+accidentally saved web pages or Git LFS pointers. The links track a mutable branch. Check the
+[pinned SHA-256 values](../VERSIONS.md) before interpreting a result.
+
+`probe.py` stops on a missing or mismatched file by default. Only use
+`--allow-hash-mismatch` to investigate a different export you trust.
+The output records the actual hashes and whether all three match.

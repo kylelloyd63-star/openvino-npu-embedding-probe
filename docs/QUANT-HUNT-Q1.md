@@ -1,8 +1,13 @@
-# QUANT HUNT Q1 — LAYER LOCALIZATION — Receipts (2026-11-27, Cross-Fleet NPU lane)
+# Layer comparison for quantized MiniLM
 
-**VERDICT: culprit named.** The first divergence is inside **encoder layer 0**, and within layer 0 the first *catastrophic* divergence is the **attention-output dense MatMul — the QDQ (quantize→integer-MatMul→dequantize) MatMul pattern** — whose dequantized output collapses to cosine **0.148** against CPU while its inputs are still near-exact (attention context 0.9976, Q/K/V projections ≥0.9997). Every encoder layer repeats the injection, which is why the boundary error compounds monotonically to the final 0.32–0.39. Per the hunt's success definition this is breakthrough criterion (b) — op-level isolation — and it is being carried through Kyle's multi-route proof bar before being declared final (proof package lands separately).
+27 November 2026. The first large discrepancy in encoder layer 0 appeared
+at the attention-output dense matrix multiplication. Intermediate tensors
+were exposed as extra outputs of the quantized graph (SHA-256 afdb6f1a…).
+The comparison used CPU and NPU batch 1, the original fixture, fresh
+OpenVINO caches and `NPU_BYPASS_UMD_CACHE=1`. Exposing intermediate outputs
+can itself change graph compilation.
 
-Method: graph surgery on the quantized MiniLM graph (`minilm_quant.onnx`, SHA AFDB6F1A…) exposing intermediate tensors as extra outputs; CPU vs NPU at batch 1, canonical fixture, fresh CACHE_DIR per compile, `NPU_BYPASS_UMD_CACHE=1`. Raw: `pool/vira-quant-q1-results.json` (pass A), `pool/vira-quant-q1b-results.json` (pass B); Vira `D:\npu-quant-hunt\` (quant_q1*.py, boundary tensors saved as .npy in pass A).
+[Pass A](../results/vira-quant-q1-results.json) · [Pass B](../results/vira-quant-q1b-results.json)
 
 ## Pass A — stage boundaries (per-token cosine vs CPU, min over real tokens / mean)
 
@@ -45,5 +50,4 @@ Everything up to the attention output projection is near-exact:
 - **Why it compounds:** each of the 6 layers contains the same projection in the same position; pass A shows a fresh error injection at every layer boundary, exactly as a per-layer culprit predicts.
 - **Scope guards:** embeddings (incl. its quantized LayerNorm path) are exact; Softmax is exact; LayerNorms inherit but do not originate; the FFN MatMuls in layer 0 show no catastrophic injection. This is a *position/pattern-specific* QDQ MatMul failure, not "all INT8 MatMuls fail" — Q/K/V prove the NPU can execute some QDQ MatMuls faithfully.
 
-## Status against the proof bar
-First success only. Remaining before this is called done: fresh-process ×3 of the walk's decisive tensors, independent recomputation from saved tensors, ORT-CPU reference validation, replication of the first-divergent-op on ≥2 more models, adversarial pass — the consolidated proof package.
+See the [follow-up comparisons](QUANT-PROOF-CONSOLIDATED.md) for the other graphs.

@@ -16,9 +16,7 @@ os.environ.setdefault("NPU_BYPASS_UMD_CACHE", "1")
 import numpy as np
 
 # --- configuration -------------------------------------------------------
-# Lab paths are configurable via environment variables. On the originating
-# machine BASE was D:\npu-quant-hunt, the e5-small model folder was
-# D:\npu-probe5\model and the ModernBERT folder was D:\npu-probe6\model.
+# Select local paths with the environment variables below.
 # BASE must contain chunks.json, tokenizer.json and model/ (incl.
 # model/variants/ with the stripped weights-only graphs).
 BASE = os.environ.get("NPU_PROBE_BASE", "npu-quant-hunt")
